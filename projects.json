@@ -1,0 +1,43 @@
+{
+  "projects": [
+    {
+      "title": "WebGIS Sekitar ITB Cirebon",
+      "category": "WebGIS",
+      "year": "2026",
+      "summary": "Peta interaktif berbasis MapLibre GL JS dengan basemap bergaya OSM dari GeoJSON lokal, mode 3D, dan titik dari places.json.",
+      "description": "Situs ini sendiri: data OpenStreetMap diunduh lewat Overpass API, diringkas menjadi GeoJSON, lalu ditampilkan dengan MapLibre GL JS tanpa API key dan tanpa build step.",
+      "highlights": [
+        "Basemap bergaya OSM Standard dari GeoJSON lokal",
+        "Animasi flyTo dan titik yang muncul bergantian",
+        "Bangunan 3D dengan fill-extrusion"
+      ],
+      "tags": ["MapLibre GL JS", "OpenStreetMap", "GeoJSON", "JavaScript"],
+      "link": "#peta",
+      "repo": "https://github.com/jiburutarus/jiburutarus.github.io"
+    },
+    {
+      "title": "[Judul proyek pemetaan]",
+      "category": "Analisis Spasial",
+      "year": "[Tahun]",
+      "sample": true,
+      "summary": "[Ringkasan satu kalimat: masalah, data, dan hasil.]",
+      "description": "[Deskripsi lebih panjang: tujuan, metode, data yang dipakai, dan temuan utama.]",
+      "highlights": ["[Hasil atau temuan 1]", "[Hasil atau temuan 2]"],
+      "tags": ["QGIS", "[Metode]"],
+      "link": "",
+      "repo": ""
+    },
+    {
+      "title": "[Judul proyek lain]",
+      "category": "Data & Kartografi",
+      "year": "[Tahun]",
+      "sample": true,
+      "summary": "[Ringkasan satu kalimat.]",
+      "description": "[Deskripsi lebih panjang.]",
+      "highlights": [],
+      "tags": ["Python", "[Alat]"],
+      "link": "",
+      "repo": ""
+    }
+  ]
+}

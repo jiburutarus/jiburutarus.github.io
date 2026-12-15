@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[NAMA] · Portofolio WebGIS</title>
+  <meta name="description" content="Portofolio pribadi [NAMA]: proyek, peta WebGIS ITB Cirebon, dan kontak.">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M6 6l8 8' stroke='%23ff6b4a'/%3E%3Cpath d='M26 6l-8 8' stroke='%238b5cf6'/%3E%3Cpath d='M26 26l-8-8' stroke='%230ea5e9'/%3E%3Cpath d='M6 26l8-8' stroke='%2310b981'/%3E%3C/g%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="topbar">
+    <a class="brand" href="#hero" aria-label="Kembali ke atas">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g stroke-width="6" stroke-linecap="round"><path d="M6 6l8 8" stroke="var(--c-tentang)"/><path d="M26 6l-8 8" stroke="var(--c-proyek)"/><path d="M26 26l-8-8" stroke="var(--c-peta)"/><path d="M6 26l8-8" stroke="var(--c-kontak)"/></g></svg>
+      <span>[NAMA]</span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi bagian">
+      <a href="#tentang">Tentang</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#peta">Peta</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO: huruf X dari empat sayap diagonal -->
+    <section id="hero" class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Portofolio · WebGIS</p>
+        <h1 class="hero-name">[NAMA]</h1>
+        <p class="hero-tagline">[TAGLINE]</p>
+        <p class="hero-hint">
+          <span class="hint-pointer">Arahkan kursor ke sayap huruf X untuk membuka lapisannya.</span>
+          <span class="hint-touch">Ketuk sayap untuk membuka lapisannya, ketuk lagi untuk menuju bagian itu.</span>
+        </p>
+      </div>
+
+      <nav class="xmark" id="xmark" aria-label="Menu utama berbentuk huruf X">
+        <a class="wing wing--tl" href="#tentang" data-wing="tentang" style="--c: var(--c-tentang)">
+          <span class="layer layer--3" aria-hidden="true"></span>
+          <span class="layer layer--2" aria-hidden="true"></span>
+          <span class="layer layer--1">
+            <span class="wing-content">
+              <span class="wing-num" aria-hidden="true">01</span>
+              <span class="wing-label">Tentang</span>
+              <span class="wing-desc">Profil singkat</span>
+            </span>
+          </span>
+        </a>
+        <a class="wing wing--tr" href="#proyek" data-wing="proyek" style="--c: var(--c-proyek)">
+          <span class="layer layer--3" aria-hidden="true"></span>
+          <span class="layer layer--2" aria-hidden="true"></span>
+          <span class="layer layer--1">
+            <span class="wing-content">
+              <span class="wing-num" aria-hidden="true">02</span>
+              <span class="wing-label">Proyek</span>
+              <span class="wing-desc">Karya pilihan</span>
+            </span>
+          </span>
+        </a>
+        <a class="wing wing--br" href="#peta" data-wing="peta" style="--c: var(--c-peta)">
+          <span class="layer layer--3" aria-hidden="true"></span>
+          <span class="layer layer--2" aria-hidden="true"></span>
+          <span class="layer layer--1">
+            <span class="wing-content">
+              <span class="wing-num" aria-hidden="true">03</span>
+              <span class="wing-label">Peta</span>
+              <span class="wing-desc">WebGIS ITB Cirebon</span>
+            </span>
+          </span>
+        </a>
+        <a class="wing wing--bl" href="#kontak" data-wing="kontak" style="--c: var(--c-kontak)">
+          <span class="layer layer--3" aria-hidden="true"></span>
+          <span class="layer layer--2" aria-hidden="true"></span>
+          <span class="layer layer--1">
+            <span class="wing-content">
+              <span class="wing-num" aria-hidden="true">04</span>
+              <span class="wing-label">Kontak</span>
+              <span class="wing-desc">Mari terhubung</span>
+            </span>
+          </span>
+        </a>
+        <span class="x-core" aria-hidden="true"></span>
+      </nav>
+
+      <a class="scroll-cue" href="#tentang" aria-label="Gulir ke bagian Tentang"><span></span></a>
+    </section>
+
+    <!-- TENTANG -->
+    <section id="tentang" class="section" style="--c: var(--c-tentang)">
+      <header class="section-head reveal">
+        <span class="section-num">01</span>
+        <h2>Tentang</h2>
+      </header>
+      <div class="about reveal">
+        <p class="about-lead">[2–3 kalimat tentang diri Anda. Contoh: latar belakang studi, minat di bidang geospasial, dan apa yang sedang Anda kerjakan.]</p>
+        <ul class="about-facts">
+          <li><span>Fokus</span>Sistem Informasi Geografis &amp; WebGIS</li>
+          <li><span>Alat</span>QGIS · Python · MapLibre GL JS · OpenStreetMap</li>
+          <li><span>Lokasi</span>Cirebon, Jawa Barat</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROYEK -->
+    <section id="proyek" class="section" style="--c: var(--c-proyek)">
+      <header class="section-head reveal">
+        <span class="section-num">02</span>
+        <h2>Proyek</h2>
+      </header>
+      <div class="filters reveal" id="project-filters" role="toolbar" aria-label="Saring proyek"></div>
+      <div class="cards" id="project-cards" aria-live="polite">
+        <p class="muted">Memuat proyek…</p>
+      </div>
+      <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+        <form method="dialog"><button class="dialog-close" aria-label="Tutup">×</button></form>
+        <div id="dialog-body"></div>
+      </dialog>
+    </section>
+
+    <!-- PETA -->
+    <section id="peta" class="section section--wide" style="--c: var(--c-peta)">
+      <header class="section-head reveal">
+        <span class="section-num">03</span>
+        <h2>Peta WebGIS</h2>
+        <p class="section-sub">Basemap bergaya OSM dari GeoJSON lokal, sekitar ITB Cirebon. Coba tombol <strong>Lihat lebih luas</strong> dan <strong>3D</strong>.</p>
+      </header>
+      <div class="map-shell reveal">
+        <div id="map" class="map" role="region" aria-label="Peta interaktif sekitar ITB Cirebon"></div>
+        <div class="map-fallback" id="map-fallback" hidden>
+          <p>Peta tidak dapat dimuat. Pastikan browser mendukung WebGL dan koneksi ke CDN tersedia.</p>
+        </div>
+      </div>
+      <ol class="place-list reveal" id="place-list" aria-label="Daftar titik"></ol>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="section" style="--c: var(--c-kontak)">
+      <header class="section-head reveal">
+        <span class="section-num">04</span>
+        <h2>Kontak</h2>
+      </header>
+      <div class="contact reveal">
+        <p class="contact-lead">Terbuka untuk diskusi, kolaborasi, dan kesempatan magang di bidang geospasial.</p>
+        <ul class="contact-list">
+          <li><a href="mailto:[EMAIL]"><span class="contact-kind">Email</span><span class="contact-value">[EMAIL]</span></a></li>
+          <li><a href="[LINKEDIN]" target="_blank" rel="noopener"><span class="contact-kind">LinkedIn</span><span class="contact-value">[LINKEDIN]</span></a></li>
+          <li><a href="https://github.com/jiburutarus" target="_blank" rel="noopener"><span class="contact-kind">GitHub</span><span class="contact-value">github.com/jiburutarus</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> [NAMA]. Data peta © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">kontributor OpenStreetMap</a> (ODbL).</p>
+  </footer>
+
+  <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/map.js" defer></script>
+</body>
+</html>

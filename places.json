@@ -1,0 +1,70 @@
+{
+  "categories": {
+    "kampus":       { "label": "Kampus",       "color": "#0ea5e9" },
+    "kost":         { "label": "Kost",         "color": "#ff6b4a" },
+    "transportasi": { "label": "Transportasi", "color": "#8b5cf6" },
+    "kuliner":      { "label": "Kuliner",      "color": "#f59e0b" },
+    "layanan":      { "label": "Layanan",      "color": "#10b981" },
+    "lainnya":      { "label": "Titik minat",  "color": "#64748b" }
+  },
+  "places": [
+    {
+      "id": "itb-cirebon",
+      "name": "ITB Cirebon",
+      "category": "kampus",
+      "lat": -6.664872,
+      "lng": 108.416003,
+      "initial": true,
+      "description": "Kampus Institut Teknologi Bandung di Cirebon."
+    },
+    {
+      "id": "nafa-kost",
+      "name": "Nafa Kost",
+      "category": "kost",
+      "lat": -6.660764,
+      "lng": 108.418414,
+      "initial": true,
+      "description": "Kost di dekat kampus ITB Cirebon."
+    },
+    {
+      "id": "alfazza-kost-winong",
+      "name": "Alfazza Kost Winong",
+      "category": "kost",
+      "lat": -6.672651,
+      "lng": 108.41823,
+      "description": "Kost di daerah Winong."
+    },
+    {
+      "id": "arnes-shuttle-palimanan",
+      "name": "Arnes Shuttle Palimanan",
+      "category": "transportasi",
+      "lat": -6.691945,
+      "lng": 108.429201,
+      "description": "Agen travel shuttle di Palimanan."
+    },
+    {
+      "id": "zurafe",
+      "name": "Zurafe",
+      "category": "lainnya",
+      "lat": -6.648133,
+      "lng": 108.41084,
+      "description": "Titik minat di sekitar kampus."
+    },
+    {
+      "id": "warung-harapan",
+      "name": "Warung Harapan",
+      "category": "kuliner",
+      "lat": -6.650529,
+      "lng": 108.41044,
+      "description": "Warung makan."
+    },
+    {
+      "id": "print-fotocopy-chaniago",
+      "name": "Print Fotocopy Chaniago",
+      "category": "layanan",
+      "lat": -6.656653,
+      "lng": 108.404597,
+      "description": "Jasa print dan fotokopi."
+    }
+  ]
+}
