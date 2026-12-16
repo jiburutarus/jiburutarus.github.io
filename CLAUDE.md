@@ -10,6 +10,9 @@ https://jiburutarus.github.io
   **Tanpa API key** dan tanpa layanan tile berbayar. Basemap dibangun dari
   GeoJSON lokal di `data/`.
 - Bahasa antarmuka dan komentar: Bahasa Indonesia.
+- Identitas: Thoriq Falatehan, username **Jiburutaru**. Logo = `assets/logo.svg`
+  (monogram J dari empat potongan warna sayap X + titik hijau). Jangan
+  membuat logo kedua; pakai file ini di mana pun.
 
 ## Data
 - `data/` hanya berisi GeoJSON hasil `scripts/fetch_osm.py` (atau cadangan

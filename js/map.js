@@ -63,16 +63,44 @@
     ['motorway_link', 'trunk_link', 'primary_link', 'secondary_link', 'tertiary_link'], 11, 6];
   const PATH_KINDS = ['footway', 'path', 'cycleway', 'steps', 'track'];
 
-  const outsideMask = {
-    type: 'Feature', properties: {},
-    geometry: {
-      type: 'Polygon',
-      coordinates: [
-        [[100, -15], [118, -15], [118, 2], [100, 2], [100, -15]],
-        [[DATA_BBOX[0], DATA_BBOX[1]], [DATA_BBOX[0], DATA_BBOX[3]], [DATA_BBOX[2], DATA_BBOX[3]], [DATA_BBOX[2], DATA_BBOX[1]], [DATA_BBOX[0], DATA_BBOX[1]]]
-      ]
-    }
-  };
+  /* Tepi data dibuat memudar: pita-pita persegi panjang membulat yang makin
+     pekat ke arah batas bbox, berwarna sama dengan latar peta. Di luar bbox
+     tertutup penuh, sehingga batas data tidak terlihat sebagai garis. */
+  const PAPER = '#f2efe9';
+  const FADE = 0.008;      // lebar pudar dalam derajat (~0,9 km)
+  const FADE_STEPS = 14;
+  function roundedRing(inset, radius) {
+    const w = DATA_BBOX[0] + inset, s = DATA_BBOX[1] + inset, e = DATA_BBOX[2] - inset, n = DATA_BBOX[3] - inset;
+    const r = Math.max(Math.min(radius, (e - w) / 2, (n - s) / 2), 0);
+    const corners = [[e - r, s + r, -90], [e - r, n - r, 0], [w + r, n - r, 90], [w + r, s + r, 180]];
+    const ring = [];
+    corners.forEach(([cx, cy, a0]) => {
+      for (let k = 0; k <= 6; k++) {
+        const a = (a0 + k * 15) * Math.PI / 180;
+        ring.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+      }
+    });
+    ring.push(ring[0]);
+    return ring; // berlawanan arah jarum jam
+  }
+  const R0 = FADE * 1.6;
+  const fadeFeatures = [{
+    type: 'Feature', properties: { o: 1 },
+    geometry: { type: 'Polygon', coordinates: [
+      [[100, -15], [118, -15], [118, 2], [100, 2], [100, -15]],
+      roundedRing(0, R0).reverse()
+    ] }
+  }];
+  for (let i = 0; i < FADE_STEPS; i++) {
+    const a = (i / FADE_STEPS) * FADE, b = ((i + 1) / FADE_STEPS) * FADE;
+    const t = (i + 0.5) / FADE_STEPS;          // 0 = tepi bbox, 1 = bagian dalam
+    const o = 1 - t * t * (3 - 2 * t);          // smoothstep
+    fadeFeatures.push({
+      type: 'Feature', properties: { o: +o.toFixed(3) },
+      geometry: { type: 'Polygon', coordinates: [roundedRing(a, R0 - a), roundedRing(b, R0 - b).reverse()] }
+    });
+  }
+  const edgeFade = { type: 'FeatureCollection', features: fadeFeatures };
 
   const ATTR = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
 
@@ -84,10 +112,10 @@
       water: { type: 'geojson', data: 'data/water.geojson' },
       roads: { type: 'geojson', data: 'data/roads.geojson' },
       buildings: { type: 'geojson', data: 'data/buildings.geojson' },
-      mask: { type: 'geojson', data: outsideMask }
+      mask: { type: 'geojson', data: edgeFade }
     },
     layers: [
-      { id: 'background', type: 'background', paint: { 'background-color': '#f2efe9' } },
+      { id: 'background', type: 'background', paint: { 'background-color': PAPER } },
       {
         id: 'landuse', type: 'fill', source: 'landuse',
         paint: { 'fill-color': ['match', ['get', 'kind'], ...LANDUSE_COLORS, 'rgba(0,0,0,0)'] }
@@ -166,10 +194,9 @@
         },
         paint: { 'text-color': '#333', 'text-halo-color': 'rgba(255,255,255,0.9)', 'text-halo-width': 1.4 }
       },
-      { id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': '#f4f1ea', 'fill-opacity': 0.78 } },
       {
-        id: 'mask-line', type: 'line', source: 'mask',
-        paint: { 'line-color': '#8a8690', 'line-width': 1, 'line-dasharray': [3, 3] }
+        id: 'edge-fade', type: 'fill', source: 'mask',
+        paint: { 'fill-color': PAPER, 'fill-opacity': ['get', 'o'], 'fill-antialias': false }
       }
     ]
   };
@@ -222,8 +249,9 @@
       style,
       bounds: startBounds,
       fitBoundsOptions: { padding: pad(), maxZoom: 16.5 },
-      maxBounds: [[DATA_BBOX[0] - 0.04, DATA_BBOX[1] - 0.03], [DATA_BBOX[2] + 0.04, DATA_BBOX[3] + 0.03]],
-      minZoom: 12,
+      // Batasi geser & zoom out agar kamera tetap di sekitar data.
+      maxBounds: [[DATA_BBOX[0] - 0.02, DATA_BBOX[1] - 0.012], [DATA_BBOX[2] + 0.02, DATA_BBOX[3] + 0.012]],
+      minZoom: 13,
       maxZoom: 19,
       maxPitch: 70,
       attributionControl: false,

@@ -13,6 +13,7 @@ index.html            halaman tunggal (Hero X, Tentang, Proyek, Peta, Kontak)
 css/style.css         seluruh gaya
 js/main.js            hero X, animasi muncul saat scroll, kartu proyek
 js/map.js             peta MapLibre: basemap gaya OSM, 2D/3D, panel layer, popup
+assets/logo.svg       logo Jiburutaru (monogram J)
 projects.json         daftar proyek (kartu)
 places.json           daftar titik di peta
 data/*.geojson        basemap OSM: roads, buildings, landuse, water
@@ -31,17 +32,11 @@ python3 -m http.server 8000
 
 Lalu buka <http://localhost:8000>. (Alternatif: `npx serve .`)
 
-## Mengisi data pribadi
+## Identitas & data pribadi
 
-Ganti placeholder di `index.html`:
-
-| Placeholder        | Lokasi                                   |
-|--------------------|------------------------------------------|
-| `[NAMA]`           | `<title>`, topbar, hero, footer          |
-| `[TAGLINE]`        | hero                                     |
-| `[2–3 kalimat …]`  | bagian Tentang                           |
-| `[EMAIL]`          | bagian Kontak (teks dan `mailto:`)       |
-| `[LINKEDIN]`       | bagian Kontak (teks dan `href`)          |
+Nama, username (Jiburutaru), tagline, paragraf Tentang, email, dan LinkedIn
+ditulis langsung di `index.html`. Logo ada di `assets/logo.svg` (dipakai di
+topbar, favicon, chip username di hero, dan tengah huruf X).
 
 Jangan menaruh data pribadi sensitif (alamat rumah, nomor HP, NIM).
 
@@ -77,9 +72,12 @@ Tambahkan objek ke `places.json` → `places`:
 
 - `category` harus ada di `categories` (label + warna); tambah kategori baru bila perlu.
 - `"initial": true` = tampil sejak awal dan ikut menentukan tampilan awal peta
-  (saat ini ITB Cirebon dan Nafa Kost). Titik lain muncul bergantian setelah
+  (saat ini ITB Cirebon – Gedung Multifungsi A – dan Nafa Kost). Titik lain muncul bergantian setelah
   tombol **Lihat lebih luas**.
-- Titik harus berada di dalam bbox data (lat −6,71…−6,635, lng 108,39…108,44).
+- Titik harus berada di dalam bbox data (lat −6,71…−6,635, lng 108,39…108,44),
+  sebaiknya ±1 km dari tepi karena tepi data dibuat memudar.
+- Zoom out dibatasi (`minZoom` dan `maxBounds` di `js/map.js`) agar kamera
+  tetap di sekitar data.
 
 ## Memperbarui data/ (basemap OSM)
 

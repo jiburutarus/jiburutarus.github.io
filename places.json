@@ -1,21 +1,39 @@
 {
   "categories": {
-    "kampus":       { "label": "Kampus",       "color": "#0ea5e9" },
-    "kost":         { "label": "Kost",         "color": "#ff6b4a" },
-    "transportasi": { "label": "Transportasi", "color": "#8b5cf6" },
-    "kuliner":      { "label": "Kuliner",      "color": "#f59e0b" },
-    "layanan":      { "label": "Layanan",      "color": "#10b981" },
-    "lainnya":      { "label": "Titik minat",  "color": "#64748b" }
+    "kampus": {
+      "label": "Kampus",
+      "color": "#0ea5e9"
+    },
+    "kost": {
+      "label": "Kost",
+      "color": "#ff6b4a"
+    },
+    "transportasi": {
+      "label": "Transportasi",
+      "color": "#8b5cf6"
+    },
+    "kuliner": {
+      "label": "Kuliner",
+      "color": "#f59e0b"
+    },
+    "layanan": {
+      "label": "Layanan",
+      "color": "#10b981"
+    },
+    "lainnya": {
+      "label": "Titik minat",
+      "color": "#64748b"
+    }
   },
   "places": [
     {
       "id": "itb-cirebon",
-      "name": "ITB Cirebon",
+      "name": "ITB Cirebon (Gedung Multifungsi A)",
       "category": "kampus",
-      "lat": -6.664872,
-      "lng": 108.416003,
+      "lat": -6.665115,
+      "lng": 108.416099,
       "initial": true,
-      "description": "Kampus Institut Teknologi Bandung di Cirebon."
+      "description": "Gedung Multifungsi A, kampus Institut Teknologi Bandung di Cirebon."
     },
     {
       "id": "nafa-kost",
