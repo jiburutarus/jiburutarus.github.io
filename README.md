@@ -1,6 +1,6 @@
 # jiburutarus.github.io
 
-Portofolio pribadi dengan peta WebGIS sekitar ITB Cirebon.
+Portofolio pribadi Thoriq Falatehan (Jiburutaru).
 HTML, CSS, dan JavaScript murni — **tanpa build step**. Peta memakai
 [MapLibre GL JS](https://maplibre.org/) dari CDN (unpkg), tanpa API key.
 
@@ -9,12 +9,14 @@ Situs: <https://jiburutarus.github.io>
 ## Struktur
 
 ```
-index.html            halaman tunggal (Hero X, Tentang, Proyek, Peta, Kontak)
+index.html            halaman tunggal (Hero X, Tentang, Proyek, Telusuri, Kontak)
 css/style.css         seluruh gaya
 js/main.js            hero X, animasi muncul saat scroll, kartu proyek
 js/map.js             peta MapLibre: basemap gaya OSM, 2D/3D, panel layer, popup
 assets/logo.svg       logo Jiburutaru (monogram J)
-projects.json         daftar proyek (kartu)
+projects.json         daftar proyek (kartu) dan kategorinya
+dokumen/              PDF/PPT yang dilampirkan pada proyek
+assets/proyek/        gambar sampul kartu proyek
 places.json           daftar titik di peta
 data/*.geojson        basemap OSM: roads, buildings, landuse, water
 scripts/fetch_osm.py  unduh ulang data/ dari Overpass API
@@ -42,24 +44,32 @@ Jangan menaruh data pribadi sensitif (alamat rumah, nomor HP, NIM).
 
 ## Menambah proyek
 
-Tambahkan objek ke `projects.json`:
+Tambahkan objek ke `projects` di `projects.json`:
 
 ```json
 {
   "title": "Judul",
-  "category": "WebGIS",
+  "category": "spasial",
+  "event": "Nama lomba / kegiatan",
   "year": "2026",
+  "result": "Juara 1",
+  "image": "assets/proyek/nama.webp",
   "summary": "Satu kalimat untuk kartu.",
   "description": "Teks lebih panjang untuk jendela detail.",
   "highlights": ["Poin 1", "Poin 2"],
-  "tags": ["QGIS", "Python"],
-  "link": "https://…",
-  "repo": "https://github.com/…"
+  "team": "Nama tim atau anggota",
+  "tags": ["QGIS"],
+  "documents": [{ "label": "Makalah", "file": "dokumen/spasial/nama.pdf", "size": "1,2 MB" }],
+  "link": "https://…"
 }
 ```
 
-Tombol filter dibuat otomatis dari `category`. Hapus `"sample": true` setelah
-mengganti proyek contoh.
+- `category`: `spasial`, `lomba`, atau `organisasi` (daftarnya di `categories`).
+  Kategori yang kosong tetap tampil dengan keterangan "Segera menyusul".
+- `event`, `result`, `image`, `team`, `documents`, dan `link` boleh dihilangkan.
+- Gambar sampul: rasio 16:9, 800×450, WebP.
+- Sebelum menaruh PDF/PPT di `dokumen/`, hapus NIM, nomor HP, alamat, tanggal
+  lahir, dan lembar biodata, termasuk milik anggota tim.
 
 ## Menambah titik di peta
 

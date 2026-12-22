@@ -1,5 +1,5 @@
 /* =========================================================
-   Portofolio WebGIS — gaya utama
+   Portofolio Jiburutaru — gaya utama
    ========================================================= */
 :root {
   --bg: #f4f1ea;
@@ -15,8 +15,8 @@
   --radius: 18px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 300ms;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Lato", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --maxw: 1120px;
 }
 
@@ -81,11 +81,11 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
   padding: clamp(24px, 6vw, 64px) clamp(16px, 4vw, 40px) 88px;
 }
 .eyebrow {
-  font: 500 0.8rem/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase;
+  font: 500 0.8rem/1.4 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--ink-3); margin: 0 0 18px;
   text-wrap: balance;
 }
-.hero-name { font-size: clamp(2.6rem, 7vw, 5.4rem); font-weight: 700; letter-spacing: -0.03em; }
+.hero-name { font-size: clamp(2.5rem, 6.2vw, 4.9rem); font-weight: 800; letter-spacing: -0.03em; }
 .hero-handle {
   display: inline-flex; align-items: center; gap: 8px;
   margin: 18px 0 0; padding: 6px 14px 6px 8px;
@@ -161,16 +161,16 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
 
 .x-core {
   position: absolute; left: 50%; top: 50%;
-  width: calc(var(--gap) * 1.5); aspect-ratio: 1;
+  width: calc(var(--gap) * 1.8); aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
   background: var(--paper);
-  box-shadow: 0 0 0 2px var(--ink), 0 0 0 7px var(--bg);
+  box-shadow: 0 0 0 6px var(--bg), 0 10px 24px -8px rgba(22, 21, 26, 0.35);
   display: grid; place-items: center;
   transition: transform var(--dur) var(--ease-out);
   pointer-events: none;
 }
-.x-core img { width: 64%; height: 64%; }
+.x-core img { width: 70%; height: 70%; }
 
 /* keadaan terbuka: hover, fokus keyboard, atau ketuk (HP) */
 .wing:is(:hover, :focus-visible, .is-active) { --shift: calc(var(--S) * 0.035); z-index: 2; }
@@ -221,7 +221,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
   font: 500 0.85rem/1 var(--font-body); color: var(--c);
   padding: 6px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 14%, transparent);
 }
-.section-head h2 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.02em; }
+.section-head h2 { font-size: clamp(1.75rem, 4.4vw, 3rem); text-wrap: balance; letter-spacing: -0.02em; }
 .section-sub { grid-column: 1 / -1; color: var(--ink-2); margin: 12px 0 0; max-width: 64ch; }
 
 /* muncul saat scroll */
@@ -230,7 +230,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
 
 /* ---------- Tentang ---------- */
 .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
-.about-lead { font: 400 clamp(1.2rem, 2.4vw, 1.6rem)/1.45 var(--font-display); margin: 0; }
+.about-lead { font: 400 clamp(1.15rem, 2.2vw, 1.45rem)/1.5 var(--font-body); margin: 0; }
 .about-facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .about-facts li { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
 .about-facts span { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
@@ -273,7 +273,15 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
 .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
 .card-cat { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .card-year { font-size: 0.8rem; color: var(--ink-3); }
-.card h3 { font-size: 1.35rem; letter-spacing: -0.01em; margin-bottom: 10px; }
+.card h3 { font-size: 1.15rem; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 10px; }
+.card-media { position: relative; margin: -22px -22px 18px; aspect-ratio: 16 / 9; background: var(--bg); border-bottom: 1px solid var(--line); }
+.card-media img { width: 100%; height: 100%; object-fit: cover; }
+.card-result {
+  position: absolute; left: 14px; bottom: 14px;
+  font: 700 0.8rem/1 var(--font-body); padding: 8px 12px; border-radius: 999px;
+  background: var(--ink); color: #fff;
+}
+.cards-empty { grid-column: 1 / -1; margin: 0; padding: 40px 24px; text-align: center; color: var(--ink-2); border: 1.5px dashed var(--line); border-radius: var(--radius); }
 .card p { color: var(--ink-2); margin: 0 0 18px; font-size: 0.95rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: auto 0 18px; padding: 0; }
 .tags li { font-size: 0.75rem; padding: 4px 9px; border-radius: 6px; background: var(--bg); color: var(--ink-2); }
@@ -288,7 +296,6 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
 .btn:hover { transform: translateY(-2px); }
 .btn--ghost { background: transparent; color: var(--ink); }
 .card.is-hidden { display: none; }
-.badge-sample { font-size: 0.7rem; padding: 3px 7px; border-radius: 6px; border: 1px dashed var(--ink-3); color: var(--ink-3); }
 
 .project-dialog {
   width: min(640px, calc(100vw - 32px));
@@ -303,7 +310,17 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
   position: absolute; right: 14px; top: 12px; width: 36px; height: 36px;
   border: none; border-radius: 50%; background: var(--bg); font-size: 1.4rem; cursor: pointer;
 }
-.project-dialog h3 { font-size: 1.7rem; margin: 6px 0 14px; padding-right: 40px; }
+.dialog-team { font-size: 0.95rem; color: var(--ink-2); }
+.docs { list-style: none; margin: 0 0 4px; padding: 0; border-top: 1px solid var(--line); }
+.docs a {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 14px 4px; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 700;
+  transition: padding var(--dur) var(--ease-out);
+}
+.docs a:hover { padding-inline: 12px; }
+.docs span { font-weight: 400; font-size: 0.85rem; color: var(--ink-2); white-space: nowrap; }
+.project-dialog h4 { font: 700 0.95rem/1.2 var(--font-body); margin: 22px 0 10px; }
+.project-dialog h3 { line-height: 1.2; font-size: clamp(1.3rem, 3.6vw, 1.6rem); margin: 6px 0 14px; padding-right: 40px; }
 .project-dialog ul.highlights { padding-left: 20px; color: var(--ink-2); }
 
 /* ---------- Peta ---------- */
@@ -367,11 +384,11 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
 /* penanda titik */
 .pin {
   --pc: var(--c-peta);
-  width: 30px; height: 30px; cursor: pointer;
+  width: 40px; height: 40px; cursor: pointer;
   background: none; border: none; padding: 0;
 }
 .pin-inner {
-  display: block; width: 30px; height: 30px;
+  display: block; width: 40px; height: 40px;
   border-radius: 50% 50% 50% 0;
   background: var(--pc);
   transform: rotate(-45deg);
@@ -381,7 +398,10 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
   transition: transform var(--dur) var(--ease-out);
   position: relative;
 }
-.pin-inner::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #fff; }
+.pin-inner::after {
+  content: ""; position: absolute; inset: 5px; background: #fff; transform: rotate(45deg);
+  -webkit-mask: url("../assets/logo.svg") center / contain no-repeat; mask: url("../assets/logo.svg") center / contain no-repeat;
+}
 .pin:hover .pin-inner, .pin:focus-visible .pin-inner, .pin.is-open .pin-inner { transform: rotate(-45deg) scale(1.18); }
 .pin.is-dropping .pin-inner { animation: pin-drop 650ms var(--ease-out) both; }
 .pin.is-dropping::after {
@@ -401,6 +421,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
   opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease-out);
 }
 .pin:hover .pin-label, .pin:focus-visible .pin-label, .pin.show-label .pin-label { opacity: 1; }
+.pin.is-open .pin-label { opacity: 0; }
 
 .maplibregl-popup-content {
   font-family: var(--font-body); border-radius: 12px; padding: 14px 16px 12px;
@@ -434,7 +455,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
 }
 
 /* ---------- Kontak ---------- */
-.contact-lead { font: 400 clamp(1.2rem, 2.4vw, 1.6rem)/1.45 var(--font-display); max-width: 40ch; margin: 0 0 28px; }
+.contact-lead { font: 400 clamp(1.15rem, 2.2vw, 1.45rem)/1.5 var(--font-body); max-width: 40ch; margin: 0 0 28px; }
 .contact-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
 .contact-list a {
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
@@ -443,7 +464,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
 }
 .contact-list a:hover { padding-inline: 16px; color: var(--c); }
 .contact-kind { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
-.contact-value { font: 500 clamp(1.05rem, 2.6vw, 1.6rem)/1.2 var(--font-display); overflow-wrap: anywhere; text-align: right; }
+.contact-value { font: 700 clamp(1.05rem, 2.6vw, 1.5rem)/1.2 var(--font-body); overflow-wrap: anywhere; text-align: right; }
 
 .footer { text-align: center; padding: 40px 16px 56px; color: var(--ink-3); font-size: 0.85rem; }
 

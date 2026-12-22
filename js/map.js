@@ -1,4 +1,4 @@
-/* Peta WebGIS — MapLibre GL JS, basemap bergaya OSM Standard dari GeoJSON lokal. */
+/* Peta bagian Telusuri — MapLibre GL JS, basemap bergaya OSM Standard dari GeoJSON lokal. */
 (() => {
   'use strict';
 
@@ -329,7 +329,7 @@
       el.setAttribute('aria-label', `${p.name} (${cat.label})`);
       el.innerHTML = `<span class="pin-inner"></span><span class="pin-label">${esc(p.name)}</span>`;
 
-      const popup = new maplibregl.Popup({ offset: [0, -36], maxWidth: '280px', focusAfterOpen: false })
+      const popup = new maplibregl.Popup({ offset: [0, -46], maxWidth: '240px', focusAfterOpen: false })
         .setHTML(`
           <div class="popup-cat" style="color:${esc(cat.color)}">${esc(cat.label)}</div>
           <div class="popup-title">${esc(p.name)}</div>
@@ -508,7 +508,7 @@
     });
   }
 
-  // Muat peta hanya saat bagian Peta mendekati layar, agar halaman awal cepat.
+  // Muat peta hanya saat bagian Telusuri mendekati layar, agar halaman awal cepat.
   const start = () => { init().catch((e) => { console.error(e); showFallback(); }); };
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {

@@ -11,24 +11,31 @@ https://jiburutarus.github.io
   GeoJSON lokal di `data/`.
 - Bahasa antarmuka dan komentar: Bahasa Indonesia.
 - Identitas: Thoriq Falatehan, username **Jiburutaru**. Logo = `assets/logo.svg`
-  (monogram J dari empat potongan warna sayap X + titik hijau). Jangan
-  membuat logo kedua; pakai file ini di mana pun.
+  (monogram J tebal bergaya ikon flat, empat warna sayap X, ujungnya pin
+  lokasi). Jangan membuat logo kedua; pakai file ini di mana pun, termasuk
+  pin peta (sebagai CSS mask).
+- Font: heading Montserrat, subheading dan teks lain Lato.
 
 ## Data
 - `data/` hanya berisi GeoJSON hasil `scripts/fetch_osm.py` (atau cadangan
   `scripts/fetch_geofabrik.sh`). Total maksimal beberapa MB (target ≤ 5 MB).
   Simpan hanya atribut yang dipakai gaya peta (`kind`, `name`, `h`).
 - Semua titik peta dibaca dari `places.json`; jangan menulis titik langsung di JS.
-- Proyek dibaca dari `projects.json`.
+- Proyek dibaca dari `projects.json`. Kategori tetap: Proyek spasial,
+  Lomba-lomba, Organisasi (boleh kosong). Peta di bagian Telusuri **bukan**
+  proyek; jangan menampilkannya sebagai "WebGIS".
+- Dokumen proyek ada di `dokumen/`, gambar sampul kartu di `assets/proyek/`.
 - Atribusi "© OpenStreetMap contributors" wajib tetap tampil.
 
 ## Privasi
 - Jangan memasukkan data pribadi sensitif: alamat rumah, nomor HP, NIM,
   tanggal lahir, foto dokumen. Email/LinkedIn/GitHub publik boleh.
+- Berlaku juga untuk isi PDF/PPT di `dokumen/` dan untuk data anggota tim:
+  hapus lembar biodata/pengesahan dan NIM sebelum commit.
 - Deskripsi titik tetap netral (jangan menandai tempat tinggal pribadi).
 
 ## Interaksi & aksesibilitas
-- Hero berbentuk X dari empat sayap diagonal (Tentang, Proyek, Peta, Kontak);
+- Hero berbentuk X dari empat sayap diagonal (Tentang, Proyek, Telusuri, Kontak);
   hover/fokus menggeser layer dengan ease-out ±300 ms; di layar sentuh: ketuk
   sekali membuka, ketuk lagi menuju bagian.
 - Semua animasi wajib menghormati `prefers-reduced-motion`

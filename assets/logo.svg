@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
   <title id="t">Jiburutaru</title>
-  <g fill="none" stroke-linecap="round" stroke-width="8">
-    <path d="M18 10H48" stroke="#ff6b4a"/>
-    <path d="M42 20V29" stroke="#8b5cf6"/>
-    <path d="M42 40A12 12 0 0 1 19.6 46" stroke="#0ea5e9"/>
-  </g>
-  <circle cx="19.6" cy="34" r="4.5" fill="#10b981"/>
+  <!-- Monogram J gaya ikon flat: bidang solid, sisi kanan/bawah lebih gelap, ujung J = pin lokasi -->
+  <path fill="#ff6b4a" d="M29 3h26a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H29a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5z"/>
+  <path fill="#e2502f" d="M43 3h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H43z"/>
+  <path fill="#8b5cf6" d="M36 18h15v20H36z"/>
+  <path fill="#6d3fe0" d="M43.500 18H51v20h-7.500z"/>
+  <path fill="#0ea5e9" d="M51 38a22.500 22.500 0 0 1-44.200 6.200L21.200 40A7.500 7.500 0 0 0 36 38z"/>
+  <path fill="#0787c2" d="M51 38a22.500 22.500 0 0 1-22.500 22.500V45.500A7.500 7.500 0 0 0 36 38z"/>
+  <path fill="#10b981" fill-rule="evenodd" d="M13.500 14A10.500 10.500 0 0 1 24 24.500C24 32 13.500 42 13.500 42S3 32 3 24.500A10.500 10.500 0 0 1 13.500 14zm0 6.300a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400z"/>
+  <path fill="#0a9668" d="M13.500 14A10.500 10.500 0 0 1 24 24.500C24 32 13.500 42 13.500 42V28.700a4.200 4.200 0 0 0 0-8.400z"/>
 </svg>

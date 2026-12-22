@@ -1,43 +1,169 @@
 {
+  "categories": [
+    {
+      "id": "spasial",
+      "label": "Proyek spasial"
+    },
+    {
+      "id": "lomba",
+      "label": "Lomba-lomba"
+    },
+    {
+      "id": "organisasi",
+      "label": "Organisasi"
+    }
+  ],
   "projects": [
     {
-      "title": "WebGIS Sekitar ITB Cirebon",
-      "category": "WebGIS",
+      "title": "BandengBakau: Bandeng Tanpa Duri dari Tambak Mangrove Indramayu",
+      "category": "lomba",
+      "event": "IEF · National BMC Competition",
       "year": "2026",
-      "summary": "Peta interaktif berbasis MapLibre GL JS dengan basemap bergaya OSM dari GeoJSON lokal, mode 3D, dan titik dari places.json.",
-      "description": "Situs ini sendiri: data OpenStreetMap diunduh lewat Overpass API, diringkas menjadi GeoJSON, lalu ditampilkan dengan MapLibre GL JS tanpa API key dan tanpa build step.",
+      "image": "assets/proyek/ief.webp",
+      "summary": "Model bisnis bandeng presto tanpa duri yang pasokannya dibeli dengan harga premium dari petambak bermangrove di Indramayu.",
+      "description": "Submisi National Business Model Canvas Competition, Indonesia Entrepreneur Festival (IEF) 2026, subtema Lingkungan, Keberlanjutan, dan Energi Hijau. Lokasi pasok dipilih berdasarkan pola ruang RTRW Kabupaten Indramayu 2024–2044. Seluruh angka finansial adalah proyeksi.",
       "highlights": [
-        "Basemap bergaya OSM Standard dari GeoJSON lokal",
-        "Animasi flyTo dan titik yang muncul bergantian",
-        "Bangunan 3D dengan fill-extrusion"
+        "Harga beli 17% lebih tinggi untuk petambak mitra yang tambaknya bermangrove",
+        "Rp2.000 dari tiap kemasan untuk penanaman mangrove",
+        "Proyeksi balik modal ±13 bulan dan 54 petambak mitra pada 2031"
       ],
-      "tags": ["MapLibre GL JS", "OpenStreetMap", "GeoJSON", "JavaScript"],
-      "link": "#peta",
-      "repo": "https://github.com/jiburutarus/jiburutarus.github.io"
+      "team": "Makan Sini Tah Mas",
+      "tags": [
+        "Business Model Canvas",
+        "Silvofishery",
+        "Tata ruang"
+      ],
+      "documents": [
+        {
+          "label": "Presentasi BMC",
+          "file": "dokumen/lomba/ief-2026-bandengbakau.pdf",
+          "size": "2,3 MB"
+        }
+      ]
     },
     {
-      "title": "[Judul proyek pemetaan]",
-      "category": "Analisis Spasial",
-      "year": "[Tahun]",
-      "sample": true,
-      "summary": "[Ringkasan satu kalimat: masalah, data, dan hasil.]",
-      "description": "[Deskripsi lebih panjang: tujuan, metode, data yang dipakai, dan temuan utama.]",
-      "highlights": ["[Hasil atau temuan 1]", "[Hasil atau temuan 2]"],
-      "tags": ["QGIS", "[Metode]"],
-      "link": "",
-      "repo": ""
+      "title": "TambakHidup: Jasa Pemulihan Tambak Rakyat Berbasis Silvofishery",
+      "category": "lomba",
+      "event": "BMC UAD",
+      "year": "2026",
+      "image": "assets/proyek/bmc-uad.webp",
+      "summary": "Jasa pemulihan tambak rakyat di pesisir Indramayu: mangrove di pematang, bandeng di petak tengah, tanpa modal di muka bagi petambak.",
+      "description": "Submisi Kompetisi Business Model Canvas Universitas Ahmad Dahlan, subtema Pemberdayaan Ekonomi. TambakHidup memetakan tambak yang kurang produktif, memulihkannya bersama mitra CSR, lalu dibayar lewat bagi hasil panen. Seluruh angka finansial dan dampak adalah proyeksi.",
+      "highlights": [
+        "Tiga layanan: Pulih, Budidaya, dan Pasar",
+        "Lokasi pilot di zona Perikanan Budi Daya Brondong, di luar Hutan Lindung",
+        "Target 140 ha tambak pulih dan 70 petambak pada 2035"
+      ],
+      "tags": [
+        "Business Model Canvas",
+        "Analisis spasial",
+        "Pemberdayaan ekonomi"
+      ],
+      "documents": [
+        {
+          "label": "Presentasi BMC",
+          "file": "dokumen/lomba/bmc-uad-2026-tambakhidup.pdf",
+          "size": "2,4 MB"
+        },
+        {
+          "label": "Ringkasan bisnis",
+          "file": "dokumen/lomba/bmc-uad-2026-ringkasan-bisnis.pdf",
+          "size": "0,5 MB"
+        }
+      ]
     },
     {
-      "title": "[Judul proyek lain]",
-      "category": "Data & Kartografi",
-      "year": "[Tahun]",
-      "sample": true,
-      "summary": "[Ringkasan satu kalimat.]",
-      "description": "[Deskripsi lebih panjang.]",
-      "highlights": [],
-      "tags": ["Python", "[Alat]"],
-      "link": "",
-      "repo": ""
+      "title": "SEJUK: Strategi Menghadapi Urban Heat Island di Simokerto, Surabaya",
+      "category": "lomba",
+      "event": "Geobiz · IA-TOGI Fair",
+      "year": "2025",
+      "result": "Juara 2",
+      "image": "assets/proyek/geobiz.webp",
+      "summary": "Program atap hijau di tempat ibadah yang dikelola komunitas untuk menurunkan suhu di Kecamatan Simokerto.",
+      "description": "Business Case Competition Geobiz, IA-TOGI Fair 2025. SEJUK (Sentra Ibadah Hijau untuk Udara Kota) dijalankan lewat lima tahap: Survei, Edukasi, Jejaring, Upayakan, dan Kurasi. Analisisnya memakai citra Landsat 8 untuk memetakan suhu permukaan (LST) dan kerapatan vegetasi (NDVI).",
+      "highlights": [
+        "Juara 2 Geobiz Business Challenge, IA-TOGI Fair 2025",
+        "Peta LST dan NDVI Kota Surabaya dan Kecamatan Simokerto",
+        "Pendekatan nature-based solutions dan community-based planning"
+      ],
+      "team": "Tumuru 91 (Thoriq Falatehan, Mochamad Raka Herdian, Glorya Christine Ruth Gultom)",
+      "tags": [
+        "Urban heat island",
+        "Atap hijau",
+        "QGIS"
+      ],
+      "documents": [
+        {
+          "label": "Makalah",
+          "file": "dokumen/lomba/geobiz-2025-sejuk.pdf",
+          "size": "1,9 MB"
+        },
+        {
+          "label": "Sertifikat Juara 2",
+          "file": "dokumen/lomba/geobiz-2025-sertifikat-juara-2.pdf",
+          "size": "0,4 MB"
+        }
+      ]
+    },
+    {
+      "title": "LESTARI: Adaptasi Banjir Berbasis Komunitas di Gedebage, Bandung",
+      "category": "lomba",
+      "event": "KTI Festagama",
+      "year": "2025",
+      "result": "Top 6 seleksi tahap 1",
+      "image": "assets/proyek/festagama.webp",
+      "summary": "Karya tulis tentang strategi adaptasi perubahan iklim yang melibatkan warga di kawasan rawan banjir Gedebage.",
+      "description": "Karya tulis ilmiah untuk KTI Festagama 13.0. LESTARI (Lebarkan Ekosistem Serapan, Tata Alam, dan Renovasi Integratif) disusun dari wawancara warga, studi lapangan, dan kajian pustaka, lalu diterapkan lewat kerangka GROW.",
+      "highlights": [
+        "Top 6 seleksi tahap 1 Festagama 13.0",
+        "Wawancara warga dan observasi lapangan di Gedebage",
+        "Dilengkapi linimasa, indikator keberhasilan, dan mitigasi risiko"
+      ],
+      "team": "Thoriq Falatehan, Shaomi Athaya Sugiharto, Aisyah Amirah",
+      "tags": [
+        "Adaptasi iklim",
+        "Mitigasi banjir",
+        "Komunitas lokal"
+      ],
+      "documents": [
+        {
+          "label": "Karya tulis",
+          "file": "dokumen/lomba/festagama-2025-lestari.pdf",
+          "size": "3,7 MB"
+        }
+      ]
+    },
+    {
+      "title": "Piezoelectric Highway: Menuju Smart City Berkelanjutan di Rebana",
+      "category": "lomba",
+      "event": "LKTI Rebana",
+      "year": "2024",
+      "result": "Finalis",
+      "image": "assets/proyek/rebana.webp",
+      "summary": "Gagasan jalan raya piezoelektrik yang mengubah getaran kendaraan menjadi energi listrik untuk Kawasan Rebana, Jawa Barat.",
+      "description": "Makalah finalis Rebana Paper Competition 2024. Makalah ini mengkaji potensi listrik dari jalan raya di Kawasan Rebana dengan sistem piezoelektrik yang memanen energi getaran kendaraan bermotor.",
+      "highlights": [
+        "Finalis Rebana Paper Competition 2024",
+        "Konsep jalan raya, kantilever piezoelektrik, dan sistem pemanen energi"
+      ],
+      "team": "Thoriq Falatehan, Razzan Ramadhan, Fathiya Shafa Kamila",
+      "tags": [
+        "Smart city",
+        "Energi terbarukan",
+        "Kawasan Rebana"
+      ],
+      "documents": [
+        {
+          "label": "Makalah",
+          "file": "dokumen/lomba/rebana-2024-piezoelectric-highway.pdf",
+          "size": "1,4 MB"
+        },
+        {
+          "label": "Draf presentasi",
+          "file": "dokumen/lomba/rebana-2024-presentasi-draf.pptx",
+          "size": "2,8 MB"
+        }
+      ]
     }
   ]
 }

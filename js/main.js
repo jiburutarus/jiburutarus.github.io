@@ -90,31 +90,42 @@
 
   /* ---------- Proyek ---------- */
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const safeUrl = (u) => (/^(https?:|mailto:|#|\.?\/)/i.test(u || '') ? u : '');
+  const safeUrl = (u) => (/^(https?:|mailto:|#|\.?\/|assets\/|dokumen\/)/i.test(u || '') ? u : '');
 
   const cardsEl = document.getElementById('project-cards');
   const filtersEl = document.getElementById('project-filters');
   const dialog = document.getElementById('project-dialog');
   const dialogBody = document.getElementById('dialog-body');
 
-  const accents = ['var(--c-tentang)', 'var(--c-proyek)', 'var(--c-peta)', 'var(--c-kontak)'];
+  const accents = ['var(--c-peta)', 'var(--c-proyek)', 'var(--c-kontak)', 'var(--c-tentang)'];
+  const fileType = (f) => (String(f).split('.').pop() || '').toUpperCase();
 
-  function renderProjects(projects) {
-    const cats = [...new Set(projects.map((p) => p.category).filter(Boolean))];
-    const catColor = Object.fromEntries(cats.map((c, i) => [c, accents[i % accents.length]]));
+  function renderProjects(projects, categories) {
+    const color = Object.fromEntries(categories.map((c, i) => [c.id, accents[i % accents.length]]));
+    const label = Object.fromEntries(categories.map((c) => [c.id, c.label]));
 
+    const empty = document.createElement('p');
+    empty.className = 'cards-empty';
+    empty.hidden = true;
+
+    // Kategori tetap tampil walau belum berisi, dengan keterangan "menyusul".
     filtersEl.innerHTML = '';
-    ['Semua', ...cats].forEach((c, i) => {
+    [{ id: '', label: 'Semua' }, ...categories].forEach((c) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip';
-      b.textContent = c;
-      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.textContent = c.label;
+      b.setAttribute('aria-pressed', String(!c.id));
       b.addEventListener('click', () => {
         filtersEl.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        let shown = 0;
         cardsEl.querySelectorAll('.card').forEach((card) => {
-          card.classList.toggle('is-hidden', i !== 0 && card.dataset.cat !== c);
+          const hide = Boolean(c.id) && card.dataset.cat !== c.id;
+          card.classList.toggle('is-hidden', hide);
+          if (!hide) shown += 1;
         });
+        empty.textContent = `${c.label} belum diisi. Segera menyusul.`;
+        empty.hidden = shown > 0;
       });
       filtersEl.appendChild(b);
     });
@@ -124,41 +135,42 @@
       const card = document.createElement('article');
       card.className = 'card';
       card.dataset.cat = p.category || '';
-      card.style.setProperty('--accent', catColor[p.category] || 'var(--c-proyek)');
-      const link = safeUrl(p.link);
+      card.style.setProperty('--accent', color[p.category] || 'var(--c-proyek)');
+      const image = safeUrl(p.image);
+      const main = (p.documents || [])[0];
+      const link = safeUrl(main ? main.file : p.link);
       card.innerHTML = `
+        ${image ? `<div class="card-media"><img src="${esc(image)}" alt="" width="800" height="450" loading="lazy">${p.result ? `<span class="card-result">${esc(p.result)}</span>` : ''}</div>` : ''}
         <div class="card-top">
-          <span class="card-cat">${esc(p.category)}</span>
-          <span class="card-year">${p.sample ? '<span class="badge-sample">contoh</span> ' : ''}${esc(p.year)}</span>
+          <span class="card-cat">${esc(p.event || label[p.category])}</span>
+          <span class="card-year">${esc(p.year)}</span>
         </div>
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.summary)}</p>
         <ul class="tags">${(p.tags || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         <div class="card-actions">
-          <button type="button" class="btn" data-open="${idx}">Detail</button>
-          ${link ? `<a class="btn btn--ghost" href="${esc(link)}" ${link.startsWith('#') ? '' : 'target="_blank" rel="noopener"'}>Buka ↗</a>` : ''}
+          <button type="button" class="btn" aria-label="Detail ${esc(p.title)}">Detail</button>
+          ${link ? `<a class="btn btn--ghost" href="${esc(link)}" target="_blank" rel="noopener">${main ? `Buka ${esc(fileType(main.file))}` : 'Buka'}</a>` : ''}
         </div>`;
-      card.querySelector('[data-open]').addEventListener('click', () => openProject(p, card));
+      card.querySelector('button').addEventListener('click', () => openProject(p, card, label[p.category]));
       attachTilt(card);
       cardsEl.appendChild(card);
       window.observeReveal(card, (idx % 3) * 90);
     });
+    cardsEl.appendChild(empty);
   }
 
-  function openProject(p, card) {
+  function openProject(p, card, catLabel) {
     const link = safeUrl(p.link);
-    const repo = safeUrl(p.repo);
+    const docs = (p.documents || []).filter((d) => safeUrl(d.file));
     dialogBody.innerHTML = `
-      <span class="card-cat" style="color:${card.style.getPropertyValue('--accent')}">${esc(p.category)} · ${esc(p.year)}</span>
+      <span class="card-cat" style="color:${card.style.getPropertyValue('--accent')}">${esc(p.event || catLabel)} · ${esc(p.year)}</span>
       <h3 id="dialog-title">${esc(p.title)}</h3>
       <p>${esc(p.description || p.summary)}</p>
       ${(p.highlights || []).length ? `<ul class="highlights">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
-      <ul class="tags">${(p.tags || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-      <div class="card-actions">
-        ${link ? `<a class="btn" href="${esc(link)}" ${link.startsWith('#') ? 'data-close' : 'target="_blank" rel="noopener"'}>Lihat proyek</a>` : ''}
-        ${repo ? `<a class="btn btn--ghost" href="${esc(repo)}" target="_blank" rel="noopener">Kode sumber</a>` : ''}
-      </div>`;
-    dialogBody.querySelectorAll('[data-close]').forEach((a) => a.addEventListener('click', () => dialog.close()));
+      ${p.team ? `<p class="dialog-team"><strong>Tim:</strong> ${esc(p.team)}</p>` : ''}
+      ${docs.length ? `<h4>Dokumen</h4><ul class="docs">${docs.map((d) => `<li><a href="${esc(d.file)}" target="_blank" rel="noopener">${esc(d.label)}<span>${esc(fileType(d.file))}${d.size ? ' · ' + esc(d.size) : ''}</span></a></li>`).join('')}</ul>` : ''}
+      ${link ? `<div class="card-actions"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Lihat proyek</a></div>` : ''}`;
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
   }
@@ -185,7 +197,7 @@
 
   fetch('projects.json')
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => renderProjects(Array.isArray(d) ? d : d.projects || []))
+    .then((d) => renderProjects(d.projects || [], d.categories || []))
     .catch((err) => {
       cardsEl.innerHTML = `<p class="muted">Proyek gagal dimuat (${esc(err.message)}). Jika membuka file langsung, jalankan server lokal — lihat README.</p>`;
     });
