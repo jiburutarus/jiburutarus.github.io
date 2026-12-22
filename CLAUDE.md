@@ -21,7 +21,7 @@ https://jiburutarus.github.io
   `scripts/fetch_geofabrik.sh`). Total maksimal beberapa MB (target ≤ 5 MB).
   Simpan hanya atribut yang dipakai gaya peta (`kind`, `name`, `h`).
 - Semua titik peta dibaca dari `places.json`; jangan menulis titik langsung di JS.
-- Proyek dibaca dari `projects.json`. Kategori tetap: Proyek spasial,
+- Proyek dibaca dari `projects.json`. Kategori tetap: Proyek profesional,
   Lomba-lomba, Penghargaan, Organisasi (boleh kosong). Organisasi berasal dari
   `organizations` dan tampil sebagai daftar per tahun, bukan kartu. Peta di bagian Telusuri **bukan**
   proyek; jangan menampilkannya sebagai "WebGIS".
@@ -32,7 +32,8 @@ https://jiburutarus.github.io
 - Jangan memasukkan data pribadi sensitif: alamat rumah, nomor HP, NIM,
   tanggal lahir, foto dokumen. Email/LinkedIn/GitHub publik boleh.
 - Berlaku juga untuk isi PDF/PPT di `dokumen/` dan untuk data anggota tim:
-  hapus lembar biodata/pengesahan dan NIM sebelum commit.
+  hapus lembar biodata/pengesahan, NIM, daftar nama praktikan, dan tautan
+  berkas internal sebelum commit.
 - Deskripsi titik tetap netral (jangan menandai tempat tinggal pribadi).
 
 ## Interaksi & aksesibilitas

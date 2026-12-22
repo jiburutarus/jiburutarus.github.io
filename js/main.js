@@ -101,6 +101,7 @@
   const accents = ['var(--c-peta)', 'var(--c-proyek)', 'var(--c-kontak)', 'var(--c-tentang)'];
   const catsOf = (p) => [].concat(p.category || []);   // satu proyek boleh punya beberapa kategori
   const medalIcon = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 4h10l6 18H26zM44 4H34l-6 18h10z" opacity=".55"/><path fill-rule="evenodd" d="M32 20a20 20 0 1 1 0 40 20 20 0 0 1 0-40zm0 8-3.700 7.500-8.300 1.200 6 5.800-1.400 8.300L32 46.900l7.400 3.900L38 42.500l6-5.800-8.300-1.200z"/></svg>';
+  const caseIcon = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 8h16a6 6 0 0 1 6 6v4h-6v-4H24v4h-6v-4a6 6 0 0 1 6-6z" opacity=".55"/><path d="M10 18h44a6 6 0 0 1 6 6v8H37v-3H27v3H4v-8a6 6 0 0 1 6-6zM4 36h23v4h10v-4h23v14a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"/></svg>';
   const fileType = (f) => (String(f).split('.').pop() || '').toUpperCase();
 
   function renderProjects(projects, categories, orgs) {
@@ -149,7 +150,7 @@
       const hasDetail = Boolean(p.description || main);
       card.innerHTML = `
         <div class="card-media${image ? '' : ' card-media--plain'}">
-          ${image ? `<img src="${esc(image)}" alt="" width="800" height="450" loading="lazy">` : medalIcon}
+          ${image ? `<img src="${esc(image)}" alt="" width="800" height="450" loading="lazy">` : catsOf(p).includes('penghargaan') ? medalIcon : caseIcon}
           ${p.result ? `<span class="card-result">${esc(p.result)}</span>` : ''}
         </div>
         <div class="card-top">
@@ -193,7 +194,7 @@
       <p>${esc(p.description || p.summary)}</p>
       ${(p.highlights || []).length ? `<ul class="highlights">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
       ${p.team ? `<p class="dialog-team"><strong>Tim:</strong> ${esc(p.team)}</p>` : ''}
-      ${docs.length ? `<h4>Dokumen</h4><ul class="docs">${docs.map((d) => `<li><a href="${esc(d.file)}" target="_blank" rel="noopener">${esc(d.label)}<span>${esc(fileType(d.file))}${d.size ? ' · ' + esc(d.size) : ''}</span></a></li>`).join('')}</ul>` : ''}
+      ${[...new Set(docs.map((d) => d.group || 'Dokumen'))].map((g) => `<h4>${esc(g)}</h4><ul class="docs">${docs.filter((d) => (d.group || 'Dokumen') === g).map((d) => `<li><a href="${esc(d.file)}" target="_blank" rel="noopener">${esc(d.label)}<span>${esc(fileType(d.file))}${d.size ? ' · ' + esc(d.size) : ''}</span></a></li>`).join('')}</ul>`).join('')}
       ${link ? `<div class="card-actions"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Lihat proyek</a></div>` : ''}`;
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');

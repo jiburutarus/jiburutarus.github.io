@@ -1,8 +1,8 @@
 {
   "categories": [
     {
-      "id": "spasial",
-      "label": "Proyek spasial"
+      "id": "profesional",
+      "label": "Proyek profesional"
     },
     {
       "id": "lomba",
@@ -18,6 +18,74 @@
     }
   ],
   "projects": [
+    {
+      "title": "Asisten Praktikum Sistem Informasi Geografis Perencanaan (SIGP)",
+      "category": "profesional",
+      "event": "PWK ITB",
+      "year": "2026",
+      "image": "assets/proyek/asprak-sigp.webp",
+      "summary": "Mendampingi praktikan dalam kuliah lapangan dan tugas besar mata kuliah SIGP.",
+      "description": "Asisten praktikum di Program Studi Perencanaan Wilayah dan Kota, Institut Teknologi Bandung. Dipilih lewat seleksi berkas, wawancara, dan microteaching dengan materi pemodelan zona pengendalian cahaya di sekitar Observatorium Nasional Timau.",
+      "highlights": [
+        "Kuliah lapangan di Kebun Raya Bogor: pemetaan toponimi, fasilitas, dan guna lahan",
+        "Tugas besar SIGP: asistensi poster, peta output, dan logbook",
+        "Poster semasa menjadi praktikan: evaluasi kelayakan pemekaran Garut Utara dan Garut Selatan"
+      ],
+      "tags": [
+        "ArcGIS Pro",
+        "Survei lapangan",
+        "Microteaching"
+      ],
+      "documents": [
+        {
+          "label": "Presentasi seleksi",
+          "group": "Berkas seleksi",
+          "file": "dokumen/profesional/asprak-sigp-presentasi-seleksi.pdf",
+          "size": "4,5 MB"
+        },
+        {
+          "label": "Motivation letter",
+          "group": "Berkas seleksi",
+          "file": "dokumen/profesional/asprak-sigp-motivation-letter.pdf",
+          "size": "1,9 MB"
+        },
+        {
+          "label": "Poster SIGP",
+          "group": "Berkas seleksi",
+          "file": "dokumen/profesional/asprak-sigp-poster-garut.pdf",
+          "size": "4,4 MB"
+        },
+        {
+          "label": "Draf makalah ICARES 2025",
+          "group": "Berkas seleksi",
+          "file": "dokumen/profesional/asprak-sigp-draf-icares-2025.pdf",
+          "size": "0,7 MB"
+        },
+        {
+          "label": "KAK kuliah lapangan",
+          "group": "Tugas sebagai asisten",
+          "file": "dokumen/profesional/asprak-sigp-kak-kuliah-lapangan.pdf",
+          "size": "0,8 MB"
+        },
+        {
+          "label": "Sosialisasi kuliah lapangan dan tugas besar",
+          "group": "Tugas sebagai asisten",
+          "file": "dokumen/profesional/asprak-sigp-sosialisasi-tugas-besar.pdf",
+          "size": "1,2 MB"
+        }
+      ]
+    },
+    {
+      "title": "Anggota Tim Kajian Potensi Investasi Wilayah Kota Bandung 2026",
+      "category": "profesional",
+      "event": "PWK ITB x DPMPTSP Kota Bandung",
+      "year": "2026",
+      "summary": "Kajian bersama Program Studi Perencanaan Wilayah dan Kota ITB dan DPMPTSP Kota Bandung.",
+      "tags": [
+        "Potensi investasi",
+        "Kota Bandung"
+      ]
+    },
     {
       "title": "Awardee Geosoftware Scholarship Spatial Training",
       "category": "penghargaan",

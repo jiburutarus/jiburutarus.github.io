@@ -49,7 +49,7 @@ Tambahkan objek ke `projects` di `projects.json`:
 ```json
 {
   "title": "Judul",
-  "category": "spasial",
+  "category": "profesional",
   "event": "Nama lomba / kegiatan",
   "year": "2026",
   "result": "Juara 1",
@@ -59,18 +59,19 @@ Tambahkan objek ke `projects` di `projects.json`:
   "highlights": ["Poin 1", "Poin 2"],
   "team": "Nama tim atau anggota",
   "tags": ["QGIS"],
-  "documents": [{ "label": "Makalah", "file": "dokumen/spasial/nama.pdf", "size": "1,2 MB" }],
+  "documents": [{ "label": "Makalah", "file": "dokumen/profesional/nama.pdf", "size": "1,2 MB" }],
   "link": "https://…"
 }
 ```
 
-- `category`: `spasial`, `lomba`, atau `penghargaan` (daftarnya di `categories`).
+- `category`: `profesional`, `lomba`, atau `penghargaan` (daftarnya di `categories`).
   Boleh lebih dari satu: `["lomba", "penghargaan"]`.
   Kategori yang kosong tetap tampil dengan keterangan "Segera menyusul".
 - `event`, `result`, `image`, `team`, `documents`, dan `link` boleh dihilangkan.
 - Organisasi ditambahkan ke `organizations`:
   `{ "role": "Jabatan", "org": "Institusi", "year": "2026" }`. Urutan tampil
   mengikuti urutan di file, dikelompokkan per tahun.
+- `documents[].group` (opsional) mengelompokkan dokumen di jendela detail.
 - Gambar sampul: rasio 16:9, 800×450, WebP.
 - Sebelum menaruh PDF/PPT di `dokumen/`, hapus NIM, nomor HP, alamat, tanggal
   lahir, dan lembar biodata, termasuk milik anggota tim.
