@@ -73,6 +73,32 @@
           "file": "dokumen/profesional/asprak-sigp-sosialisasi-tugas-besar.pdf",
           "size": "1,2 MB"
         }
+      ],
+      "gallery": [
+        {
+          "title": "Kuliah di BRIN Bogor",
+          "group": "Dokumentasi kuliah lapangan, 30 November 2026",
+          "file": "assets/dokumentasi/kuliah-brin.webp",
+          "thumb": "assets/dokumentasi/kecil/kuliah-brin.webp"
+        },
+        {
+          "title": "Foto bersama di BRIN Bogor",
+          "group": "Dokumentasi kuliah lapangan, 30 November 2026",
+          "file": "assets/dokumentasi/bersama-brin.webp",
+          "thumb": "assets/dokumentasi/kecil/bersama-brin.webp"
+        },
+        {
+          "title": "Kuliah lapangan di Kebun Raya Bogor",
+          "group": "Dokumentasi kuliah lapangan, 30 November 2026",
+          "file": "assets/dokumentasi/kebun-raya-bogor.webp",
+          "thumb": "assets/dokumentasi/kecil/kebun-raya-bogor.webp"
+        },
+        {
+          "title": "Bersama kelompok di Kebun Raya Bogor",
+          "group": "Dokumentasi kuliah lapangan, 30 November 2026",
+          "file": "assets/dokumentasi/kelompok-kebun-raya.webp",
+          "thumb": "assets/dokumentasi/kecil/kelompok-kebun-raya.webp"
+        }
       ]
     },
     {
@@ -174,7 +200,43 @@
           "thumb": "assets/peta-bandung/kecil/kecamatan-buahbatu.webp"
         }
       ],
-      "note": "Peta di atas adalah sebagian dari seluruh peta yang dikerjakan. Laporan, kajian wilayah, dan paparan tidak dipublikasikan."
+      "note": "Peta di atas adalah sebagian dari seluruh peta yang dikerjakan.",
+      "documents": [
+        {
+          "label": "Kajian awal wilayah",
+          "group": "Dokumen (pratinjau)",
+          "pages": 37,
+          "unit": "halaman",
+          "preview": [
+            "assets/pratinjau/kajian-awal-wilayah-1.webp",
+            "assets/pratinjau/kajian-awal-wilayah-2.webp",
+            "assets/pratinjau/kajian-awal-wilayah-3.webp"
+          ]
+        },
+        {
+          "label": "Laporan antara",
+          "group": "Dokumen (pratinjau)",
+          "pages": 104,
+          "unit": "halaman",
+          "preview": [
+            "assets/pratinjau/laporan-antara-1.webp",
+            "assets/pratinjau/laporan-antara-2.webp",
+            "assets/pratinjau/laporan-antara-3.webp"
+          ]
+        },
+        {
+          "label": "Paparan laporan pendahuluan",
+          "group": "Dokumen (pratinjau)",
+          "pages": 54,
+          "unit": "slide",
+          "preview": [
+            "assets/pratinjau/paparan-pendahuluan-1.webp",
+            "assets/pratinjau/paparan-pendahuluan-2.webp",
+            "assets/pratinjau/paparan-pendahuluan-3.webp",
+            "assets/pratinjau/paparan-pendahuluan-4.webp"
+          ]
+        }
+      ]
     },
     {
       "title": "Awardee Geosoftware Scholarship Spatial Training",

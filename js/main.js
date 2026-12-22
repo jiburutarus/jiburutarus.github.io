@@ -145,9 +145,9 @@
       card.dataset.cat = catsOf(p).join(' ');
       card.style.setProperty('--accent', color[catsOf(p)[0]] || 'var(--c-proyek)');
       const image = safeUrl(p.image);
-      const main = (p.documents || [])[0];
+      const main = (p.documents || []).find((d) => d.file);
       const link = safeUrl(main ? main.file : p.link);
-      const hasDetail = Boolean(p.description || main);
+      const hasDetail = Boolean(p.description || (p.documents || []).length);
       card.innerHTML = `
         <div class="card-media${image ? '' : ' card-media--plain'}">
           ${image ? `<img src="${esc(image)}" alt="" width="800" height="450" loading="lazy">` : catsOf(p).includes('penghargaan') ? medalIcon : caseIcon}
@@ -228,7 +228,7 @@
 
   function openProject(p, card, catLabel) {
     const link = safeUrl(p.link);
-    const docs = (p.documents || []).filter((d) => safeUrl(d.file));
+    const docs = (p.documents || []).filter((d) => safeUrl(d.file) || (d.preview || []).length);
     const gallery = (p.gallery || []).filter((g) => safeUrl(g.file));
     dialog.classList.toggle('has-gallery', gallery.length > 0);
     dialogBody.innerHTML = `
@@ -239,12 +239,33 @@
       ${p.team ? `<p class="dialog-team"><strong>Tim:</strong> ${esc(p.team)}</p>` : ''}
       ${gallery.length ? galleryHtml(gallery) : ''}
       ${p.note ? `<p class="dialog-note">${esc(p.note)}</p>` : ''}
-      ${[...new Set(docs.map((d) => d.group || 'Dokumen'))].map((g) => `<h4>${esc(g)}</h4><ul class="docs">${docs.filter((d) => (d.group || 'Dokumen') === g).map((d) => `<li><a href="${esc(d.file)}" target="_blank" rel="noopener">${esc(d.label)}<span>${esc(fileType(d.file))}${d.size ? ' · ' + esc(d.size) : ''}</span></a></li>`).join('')}</ul>`).join('')}
+      ${[...new Set(docs.map((d) => d.group || 'Dokumen'))].map((g) => `<h4>${esc(g)}</h4><ul class="docs">${docs.filter((d) => (d.group || 'Dokumen') === g).map((d) => (d.preview ? `<li><button type="button" data-preview="${docs.indexOf(d)}">${esc(d.label)}<span>Pratinjau${d.pages ? ` · ${esc(d.pages)} ${esc(d.unit || 'halaman')}` : ''}</span></button></li>` : `<li><a href="${esc(d.file)}" target="_blank" rel="noopener">${esc(d.label)}<span>${esc(fileType(d.file))}${d.size ? ' · ' + esc(d.size) : ''}</span></a></li>`)).join('')}</ul>`).join('')}
       ${link ? `<div class="card-actions"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Lihat proyek</a></div>` : ''}`;
     if (gallery.length) bindGallery(gallery);
+    dialogBody.querySelectorAll('[data-preview]').forEach((b) => b.addEventListener('click', () => openPreview(docs[Number(b.dataset.preview)])));
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
   }
+  // Dokumen terbatas: hanya beberapa halaman pratinjau yang ada di situs, sisanya lewat kontak.
+  const previewDialog = document.getElementById('preview-dialog');
+  function openPreview(d) {
+    const unit = d.unit || 'halaman';
+    const pages = d.preview.map(safeUrl).filter(Boolean);
+    const mail = document.querySelector('#kontak a[href^="mailto:"]');
+    const href = mail ? `${mail.getAttribute('href')}?subject=${encodeURIComponent('Permintaan dokumen: ' + d.label)}` : '#kontak';
+    document.getElementById('preview-body').innerHTML = `
+      <span class="card-cat">Pratinjau · ${pages.length} dari ${esc(d.pages)} ${esc(unit)}</span>
+      <h3 id="preview-title">${esc(d.label)}</h3>
+      <div class="preview-pages">${pages.map((f, i) => `<img src="${esc(f)}" alt="Pratinjau ${esc(d.label)}, gambar ${i + 1}">`).join('')}</div>
+      <div class="preview-cta">
+        <p><strong>Versi lengkap tidak dipublikasikan.</strong> Untuk melihatnya, hubungi Jiburutaru.</p>
+        <a class="btn" href="${esc(href)}">Hubungi Jiburutaru</a>
+      </div>`;
+    if (typeof previewDialog.showModal === 'function') previewDialog.showModal();
+    else previewDialog.setAttribute('open', '');
+    previewDialog.scrollTop = 0;
+  }
+  previewDialog.addEventListener('click', (ev) => { if (ev.target === previewDialog) previewDialog.close(); });
   dialog.addEventListener('click', (ev) => { if (ev.target === dialog) dialog.close(); });
 
   function attachTilt(card) {

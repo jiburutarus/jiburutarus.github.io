@@ -72,6 +72,9 @@ Tambahkan objek ke `projects` di `projects.json`:
   `{ "role": "Jabatan", "org": "Institusi", "year": "2026" }`. Urutan tampil
   mengikuti urutan di file, dikelompokkan per tahun.
 - `documents[].group` (opsional) mengelompokkan dokumen di jendela detail.
+- `documents[].preview` (opsional, pengganti `file`) berisi gambar pratinjau untuk
+  dokumen terbatas, dengan `pages` dan `unit` sebagai jumlah aslinya. Pengunjung
+  diarahkan ke email untuk versi lengkap. Blur harus menyatu di gambar.
 - `status` (opsional) tampil sebagai label di sampul, misalnya "Proyek ditunda".
 - `gallery[]` (opsional) berisi `title`, `group`, `file`, `thumb` dan tampil sebagai
   galeri di jendela detail. `note` menjadi catatan kecil di bawahnya.
