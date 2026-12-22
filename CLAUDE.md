@@ -34,6 +34,9 @@ https://jiburutarus.github.io
 - Berlaku juga untuk isi PDF/PPT di `dokumen/` dan untuk data anggota tim:
   hapus lembar biodata/pengesahan, NIM, daftar nama praktikan, dan tautan
   berkas internal sebelum commit.
+- Proyek Kajian Potensi Investasi Kota Bandung: hanya ringkasan dan peta yang
+  boleh tampil. Laporan, kajian wilayah, paparan, serta angka dan temuannya
+  jangan dimasukkan ke repo.
 - Deskripsi titik tetap netral (jangan menandai tempat tinggal pribadi).
 
 ## Interaksi & aksesibilitas

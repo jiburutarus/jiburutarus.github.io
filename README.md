@@ -72,6 +72,9 @@ Tambahkan objek ke `projects` di `projects.json`:
   `{ "role": "Jabatan", "org": "Institusi", "year": "2026" }`. Urutan tampil
   mengikuti urutan di file, dikelompokkan per tahun.
 - `documents[].group` (opsional) mengelompokkan dokumen di jendela detail.
+- `status` (opsional) tampil sebagai label di sampul, misalnya "Proyek ditunda".
+- `gallery[]` (opsional) berisi `title`, `group`, `file`, `thumb` dan tampil sebagai
+  galeri di jendela detail. `note` menjadi catatan kecil di bawahnya.
 - Gambar sampul: rasio 16:9, 800×450, WebP.
 - Sebelum menaruh PDF/PPT di `dokumen/`, hapus NIM, nomor HP, alamat, tanggal
   lahir, dan lembar biodata, termasuk milik anggota tim.

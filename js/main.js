@@ -151,7 +151,7 @@
       card.innerHTML = `
         <div class="card-media${image ? '' : ' card-media--plain'}">
           ${image ? `<img src="${esc(image)}" alt="" width="800" height="450" loading="lazy">` : catsOf(p).includes('penghargaan') ? medalIcon : caseIcon}
-          ${p.result ? `<span class="card-result">${esc(p.result)}</span>` : ''}
+          ${p.result || p.status ? `<span class="card-result">${esc(p.result || p.status)}</span>` : ''}
         </div>
         <div class="card-top">
           <span class="card-cat">${esc(p.event || label[catsOf(p)[0]])}</span>
@@ -185,17 +185,63 @@
     orgsEl.hidden = false;
   }
 
+  // Galeri gambar (opsional): satu pratinjau besar dan deretan gambar kecil per kelompok.
+  function galleryHtml(items) {
+    const groups = [...new Set(items.map((g) => g.group || 'Galeri'))];
+    return `
+      <figure class="gallery-main">
+        <a target="_blank" rel="noopener"><img width="2000" height="1414" alt=""></a>
+        <figcaption>
+          <span aria-live="polite"><strong></strong><small></small></span>
+          <button type="button" class="gallery-nav" data-step="-1" aria-label="Gambar sebelumnya">‹</button>
+          <button type="button" class="gallery-nav" data-step="1" aria-label="Gambar berikutnya">›</button>
+        </figcaption>
+      </figure>` + groups.map((g) => `
+      <h4>${esc(g)}</h4>
+      <div class="gallery-thumbs">${items.map((it, i) => ((it.group || 'Galeri') === g ? `<button type="button" data-i="${i}"><img src="${esc(safeUrl(it.thumb) || it.file)}" alt="" width="124" height="120" loading="lazy"><span>${esc(it.title)}</span></button>` : '')).join('')}</div>`).join('');
+  }
+
+  function bindGallery(items) {
+    const main = dialogBody.querySelector('.gallery-main');
+    const link = main.querySelector('a');
+    const img = main.querySelector('img');
+    const thumbs = [...dialogBody.querySelectorAll('.gallery-thumbs button')];
+    let cur = 0;
+    const show = (i) => {
+      cur = (i + items.length) % items.length;
+      const it = items[cur];
+      img.src = it.file;
+      img.alt = it.title;
+      link.href = it.file;
+      link.setAttribute('aria-label', `Buka ${it.title} ukuran penuh`);
+      main.querySelector('strong').textContent = it.title;
+      main.querySelector('small').textContent = `${cur + 1} dari ${items.length} · ketuk gambar untuk ukuran penuh`;
+      thumbs.forEach((t) => t.setAttribute('aria-pressed', String(Number(t.dataset.i) === cur)));
+    };
+    thumbs.forEach((t) => t.addEventListener('click', () => {
+      show(Number(t.dataset.i));
+      main.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }));
+    main.querySelectorAll('.gallery-nav').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.step))));
+    show(0);
+  }
+
   function openProject(p, card, catLabel) {
     const link = safeUrl(p.link);
     const docs = (p.documents || []).filter((d) => safeUrl(d.file));
+    const gallery = (p.gallery || []).filter((g) => safeUrl(g.file));
+    dialog.classList.toggle('has-gallery', gallery.length > 0);
     dialogBody.innerHTML = `
       <span class="card-cat" style="color:${card.style.getPropertyValue('--accent')}">${esc(p.event || catLabel)} · ${esc(p.year)}</span>
       <h3 id="dialog-title">${esc(p.title)}</h3>
       <p>${esc(p.description || p.summary)}</p>
       ${(p.highlights || []).length ? `<ul class="highlights">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
       ${p.team ? `<p class="dialog-team"><strong>Tim:</strong> ${esc(p.team)}</p>` : ''}
+      ${gallery.length ? galleryHtml(gallery) : ''}
+      ${p.note ? `<p class="dialog-note">${esc(p.note)}</p>` : ''}
       ${[...new Set(docs.map((d) => d.group || 'Dokumen'))].map((g) => `<h4>${esc(g)}</h4><ul class="docs">${docs.filter((d) => (d.group || 'Dokumen') === g).map((d) => `<li><a href="${esc(d.file)}" target="_blank" rel="noopener">${esc(d.label)}<span>${esc(fileType(d.file))}${d.size ? ' · ' + esc(d.size) : ''}</span></a></li>`).join('')}</ul>`).join('')}
       ${link ? `<div class="card-actions"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Lihat proyek</a></div>` : ''}`;
+    if (gallery.length) bindGallery(gallery);
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
   }

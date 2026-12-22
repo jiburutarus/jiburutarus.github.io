@@ -78,13 +78,103 @@
     {
       "title": "Anggota Tim Kajian Potensi Investasi Wilayah Kota Bandung 2026",
       "category": "profesional",
-      "event": "PWK ITB x DPMPTSP Kota Bandung",
+      "event": "PWK ITB Cirebon x DPMPTSP Kota Bandung",
       "year": "2026",
-      "summary": "Kajian bersama Program Studi Perencanaan Wilayah dan Kota ITB dan DPMPTSP Kota Bandung.",
+      "status": "Proyek ditunda",
+      "image": "assets/proyek/kajian-investasi-bandung.webp",
+      "summary": "Kajian potensi dan peluang investasi pada 8 Sub Wilayah Kota (SWK) di Kota Bandung, dengan peran utama menyusun peta pola ruang dan kajian awal wilayah.",
+      "description": "Kajian bersama DPMPTSP Kota Bandung untuk memetakan sektor unggulan dan peluang investasi daerah pada 8 Sub Wilayah Kota (SWK). Terlibat sebagai anggota tim kajian dari PWK ITB Cirebon. Saat ini proyek ditunda (on hold).",
+      "highlights": [
+        "Peta pola ruang tingkat SWK dan kecamatan: dikerjakan sendiri",
+        "Kajian awal wilayah, berupa telaah kebijakan tata ruang dan dokumen investasi daerah: dikerjakan sendiri",
+        "Laporan antara dan paparan laporan pendahuluan: disusun bersama tim"
+      ],
       "tags": [
-        "Potensi investasi",
-        "Kota Bandung"
-      ]
+        "Pemetaan",
+        "Pola ruang",
+        "Kebijakan tata ruang"
+      ],
+      "gallery": [
+        {
+          "title": "SWK Bojonagara",
+          "group": "Peta per Sub Wilayah Kota (SWK)",
+          "file": "assets/peta-bandung/swk-bojonagara.webp",
+          "thumb": "assets/peta-bandung/kecil/swk-bojonagara.webp"
+        },
+        {
+          "title": "SWK Cibeunying",
+          "group": "Peta per Sub Wilayah Kota (SWK)",
+          "file": "assets/peta-bandung/swk-cibeunying.webp",
+          "thumb": "assets/peta-bandung/kecil/swk-cibeunying.webp"
+        },
+        {
+          "title": "SWK Tegalega",
+          "group": "Peta per Sub Wilayah Kota (SWK)",
+          "file": "assets/peta-bandung/swk-tegalega.webp",
+          "thumb": "assets/peta-bandung/kecil/swk-tegalega.webp"
+        },
+        {
+          "title": "SWK Karees",
+          "group": "Peta per Sub Wilayah Kota (SWK)",
+          "file": "assets/peta-bandung/swk-karees.webp",
+          "thumb": "assets/peta-bandung/kecil/swk-karees.webp"
+        },
+        {
+          "title": "SWK Arcamanik",
+          "group": "Peta per Sub Wilayah Kota (SWK)",
+          "file": "assets/peta-bandung/swk-arcamanik.webp",
+          "thumb": "assets/peta-bandung/kecil/swk-arcamanik.webp"
+        },
+        {
+          "title": "SWK Ujungberung",
+          "group": "Peta per Sub Wilayah Kota (SWK)",
+          "file": "assets/peta-bandung/swk-ujungberung.webp",
+          "thumb": "assets/peta-bandung/kecil/swk-ujungberung.webp"
+        },
+        {
+          "title": "SWK Kordon",
+          "group": "Peta per Sub Wilayah Kota (SWK)",
+          "file": "assets/peta-bandung/swk-kordon.webp",
+          "thumb": "assets/peta-bandung/kecil/swk-kordon.webp"
+        },
+        {
+          "title": "SWK Gedebage",
+          "group": "Peta per Sub Wilayah Kota (SWK)",
+          "file": "assets/peta-bandung/swk-gedebage.webp",
+          "thumb": "assets/peta-bandung/kecil/swk-gedebage.webp"
+        },
+        {
+          "title": "Kecamatan Bandung Wetan",
+          "group": "Peta per kecamatan",
+          "file": "assets/peta-bandung/kecamatan-bandung-wetan.webp",
+          "thumb": "assets/peta-bandung/kecil/kecamatan-bandung-wetan.webp"
+        },
+        {
+          "title": "Kecamatan Bandung Kulon",
+          "group": "Peta per kecamatan",
+          "file": "assets/peta-bandung/kecamatan-bandung-kulon.webp",
+          "thumb": "assets/peta-bandung/kecil/kecamatan-bandung-kulon.webp"
+        },
+        {
+          "title": "Kecamatan Bojongloa Kaler",
+          "group": "Peta per kecamatan",
+          "file": "assets/peta-bandung/kecamatan-bojongloa-kaler.webp",
+          "thumb": "assets/peta-bandung/kecil/kecamatan-bojongloa-kaler.webp"
+        },
+        {
+          "title": "Kecamatan Bojongloa Kidul",
+          "group": "Peta per kecamatan",
+          "file": "assets/peta-bandung/kecamatan-bojongloa-kidul.webp",
+          "thumb": "assets/peta-bandung/kecil/kecamatan-bojongloa-kidul.webp"
+        },
+        {
+          "title": "Kecamatan Buahbatu",
+          "group": "Peta per kecamatan",
+          "file": "assets/peta-bandung/kecamatan-buahbatu.webp",
+          "thumb": "assets/peta-bandung/kecil/kecamatan-buahbatu.webp"
+        }
+      ],
+      "note": "Peta di atas adalah sebagian dari seluruh peta yang dikerjakan. Laporan, kajian wilayah, dan paparan tidak dipublikasikan."
     },
     {
       "title": "Awardee Geosoftware Scholarship Spatial Training",
