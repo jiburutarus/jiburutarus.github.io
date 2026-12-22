@@ -281,6 +281,18 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
   font: 700 0.8rem/1 var(--font-body); padding: 8px 12px; border-radius: 999px;
   background: var(--ink); color: #fff;
 }
+.card-media--plain { display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 16%, var(--paper)); }
+.card-media--plain svg { width: 30%; fill: var(--accent); }
+.orgs { margin-top: 64px; }
+.orgs.is-alone { margin-top: 0; }
+.orgs h3 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); letter-spacing: -0.01em; margin-bottom: 20px; }
+.org-year { display: grid; grid-template-columns: 120px 1fr; border-top: 1px solid var(--line); padding: 20px 0; }
+.org-year h4 { margin: 0; font: 700 1.15rem/1.4 var(--font-body); color: var(--ink-2); }
+.org-year ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px 32px; }
+.org-year li { display: grid; gap: 2px; align-content: start; }
+.org-year strong { line-height: 1.4; }
+.org-year li span { color: var(--ink-2); font-size: 0.92rem; }
+@media (max-width: 640px) { .org-year { grid-template-columns: 1fr; gap: 12px; } }
 .cards-empty { grid-column: 1 / -1; margin: 0; padding: 40px 24px; text-align: center; color: var(--ink-2); border: 1.5px dashed var(--line); border-radius: var(--radius); }
 .card p { color: var(--ink-2); margin: 0 0 18px; font-size: 0.95rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: auto 0 18px; padding: 0; }

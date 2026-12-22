@@ -94,13 +94,16 @@
 
   const cardsEl = document.getElementById('project-cards');
   const filtersEl = document.getElementById('project-filters');
+  const orgsEl = document.getElementById('org-list');
   const dialog = document.getElementById('project-dialog');
   const dialogBody = document.getElementById('dialog-body');
 
   const accents = ['var(--c-peta)', 'var(--c-proyek)', 'var(--c-kontak)', 'var(--c-tentang)'];
+  const catsOf = (p) => [].concat(p.category || []);   // satu proyek boleh punya beberapa kategori
+  const medalIcon = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 4h10l6 18H26zM44 4H34l-6 18h10z" opacity=".55"/><path fill-rule="evenodd" d="M32 20a20 20 0 1 1 0 40 20 20 0 0 1 0-40zm0 8-3.700 7.500-8.300 1.200 6 5.800-1.400 8.300L32 46.900l7.400 3.900L38 42.500l6-5.800-8.300-1.200z"/></svg>';
   const fileType = (f) => (String(f).split('.').pop() || '').toUpperCase();
 
-  function renderProjects(projects, categories) {
+  function renderProjects(projects, categories, orgs) {
     const color = Object.fromEntries(categories.map((c, i) => [c.id, accents[i % accents.length]]));
     const label = Object.fromEntries(categories.map((c) => [c.id, c.label]));
 
@@ -120,10 +123,14 @@
         filtersEl.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         let shown = 0;
         cardsEl.querySelectorAll('.card').forEach((card) => {
-          const hide = Boolean(c.id) && card.dataset.cat !== c.id;
+          const hide = Boolean(c.id) && !card.dataset.cat.split(' ').includes(c.id);
           card.classList.toggle('is-hidden', hide);
           if (!hide) shown += 1;
         });
+        const showOrgs = orgs.length > 0 && (!c.id || c.id === 'organisasi');
+        orgsEl.hidden = !showOrgs;
+        orgsEl.classList.toggle('is-alone', c.id === 'organisasi');
+        if (showOrgs) shown += 1;
         empty.textContent = `${c.label} belum diisi. Segera menyusul.`;
         empty.hidden = shown > 0;
       });
@@ -134,30 +141,47 @@
     projects.forEach((p, idx) => {
       const card = document.createElement('article');
       card.className = 'card';
-      card.dataset.cat = p.category || '';
-      card.style.setProperty('--accent', color[p.category] || 'var(--c-proyek)');
+      card.dataset.cat = catsOf(p).join(' ');
+      card.style.setProperty('--accent', color[catsOf(p)[0]] || 'var(--c-proyek)');
       const image = safeUrl(p.image);
       const main = (p.documents || [])[0];
       const link = safeUrl(main ? main.file : p.link);
+      const hasDetail = Boolean(p.description || main);
       card.innerHTML = `
-        ${image ? `<div class="card-media"><img src="${esc(image)}" alt="" width="800" height="450" loading="lazy">${p.result ? `<span class="card-result">${esc(p.result)}</span>` : ''}</div>` : ''}
+        <div class="card-media${image ? '' : ' card-media--plain'}">
+          ${image ? `<img src="${esc(image)}" alt="" width="800" height="450" loading="lazy">` : medalIcon}
+          ${p.result ? `<span class="card-result">${esc(p.result)}</span>` : ''}
+        </div>
         <div class="card-top">
-          <span class="card-cat">${esc(p.event || label[p.category])}</span>
+          <span class="card-cat">${esc(p.event || label[catsOf(p)[0]])}</span>
           <span class="card-year">${esc(p.year)}</span>
         </div>
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.summary)}</p>
         <ul class="tags">${(p.tags || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         <div class="card-actions">
-          <button type="button" class="btn" aria-label="Detail ${esc(p.title)}">Detail</button>
+          ${hasDetail ? `<button type="button" class="btn" aria-label="Detail ${esc(p.title)}">Detail</button>` : ''}
           ${link ? `<a class="btn btn--ghost" href="${esc(link)}" target="_blank" rel="noopener">${main ? `Buka ${esc(fileType(main.file))}` : 'Buka'}</a>` : ''}
         </div>`;
-      card.querySelector('button').addEventListener('click', () => openProject(p, card, label[p.category]));
+      if (hasDetail) card.querySelector('button').addEventListener('click', () => openProject(p, card, label[catsOf(p)[0]]));
       attachTilt(card);
       cardsEl.appendChild(card);
       window.observeReveal(card, (idx % 3) * 90);
     });
     cardsEl.appendChild(empty);
+    renderOrgs(orgs);
+  }
+
+  // Organisasi & kepanitiaan: daftar per tahun, urutan mengikuti projects.json.
+  function renderOrgs(orgs) {
+    if (!orgs.length) return;
+    const years = [...new Set(orgs.map((o) => o.year))];
+    orgsEl.innerHTML = `<h3>Organisasi dan kepanitiaan</h3>` + years.map((y) => `
+      <div class="org-year">
+        <h4>${esc(y)}</h4>
+        <ul>${orgs.filter((o) => o.year === y).map((o) => `<li><strong>${esc(o.role)}</strong><span>${esc(o.org)}</span></li>`).join('')}</ul>
+      </div>`).join('');
+    orgsEl.hidden = false;
   }
 
   function openProject(p, card, catLabel) {
@@ -197,7 +221,7 @@
 
   fetch('projects.json')
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => renderProjects(d.projects || [], d.categories || []))
+    .then((d) => renderProjects(d.projects || [], d.categories || [], d.organizations || []))
     .catch((err) => {
       cardsEl.innerHTML = `<p class="muted">Proyek gagal dimuat (${esc(err.message)}). Jika membuka file langsung, jalankan server lokal — lihat README.</p>`;
     });

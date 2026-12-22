@@ -22,7 +22,8 @@ https://jiburutarus.github.io
   Simpan hanya atribut yang dipakai gaya peta (`kind`, `name`, `h`).
 - Semua titik peta dibaca dari `places.json`; jangan menulis titik langsung di JS.
 - Proyek dibaca dari `projects.json`. Kategori tetap: Proyek spasial,
-  Lomba-lomba, Organisasi (boleh kosong). Peta di bagian Telusuri **bukan**
+  Lomba-lomba, Penghargaan, Organisasi (boleh kosong). Organisasi berasal dari
+  `organizations` dan tampil sebagai daftar per tahun, bukan kartu. Peta di bagian Telusuri **bukan**
   proyek; jangan menampilkannya sebagai "WebGIS".
 - Dokumen proyek ada di `dokumen/`, gambar sampul kartu di `assets/proyek/`.
 - Atribusi "© OpenStreetMap contributors" wajib tetap tampil.

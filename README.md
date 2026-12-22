@@ -64,9 +64,13 @@ Tambahkan objek ke `projects` di `projects.json`:
 }
 ```
 
-- `category`: `spasial`, `lomba`, atau `organisasi` (daftarnya di `categories`).
+- `category`: `spasial`, `lomba`, atau `penghargaan` (daftarnya di `categories`).
+  Boleh lebih dari satu: `["lomba", "penghargaan"]`.
   Kategori yang kosong tetap tampil dengan keterangan "Segera menyusul".
 - `event`, `result`, `image`, `team`, `documents`, dan `link` boleh dihilangkan.
+- Organisasi ditambahkan ke `organizations`:
+  `{ "role": "Jabatan", "org": "Institusi", "year": "2026" }`. Urutan tampil
+  mengikuti urutan di file, dikelompokkan per tahun.
 - Gambar sampul: rasio 16:9, 800×450, WebP.
 - Sebelum menaruh PDF/PPT di `dokumen/`, hapus NIM, nomor HP, alamat, tanggal
   lahir, dan lembar biodata, termasuk milik anggota tim.

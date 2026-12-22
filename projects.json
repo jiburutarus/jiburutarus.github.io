@@ -9,11 +9,27 @@
       "label": "Lomba-lomba"
     },
     {
+      "id": "penghargaan",
+      "label": "Penghargaan"
+    },
+    {
       "id": "organisasi",
       "label": "Organisasi"
     }
   ],
   "projects": [
+    {
+      "title": "Awardee Geosoftware Scholarship Spatial Training",
+      "category": "penghargaan",
+      "event": "Geosoftware x Dompet Dhuafa Jabar",
+      "year": "2026",
+      "result": "Awardee",
+      "summary": "Penerima beasiswa pelatihan spasial dari Geosoftware x Dompet Dhuafa Jabar.",
+      "tags": [
+        "Beasiswa",
+        "Pelatihan spasial"
+      ]
+    },
     {
       "title": "BandengBakau: Bandeng Tanpa Duri dari Tambak Mangrove Indramayu",
       "category": "lomba",
@@ -74,15 +90,18 @@
     },
     {
       "title": "SEJUK: Strategi Menghadapi Urban Heat Island di Simokerto, Surabaya",
-      "category": "lomba",
+      "category": [
+        "lomba",
+        "penghargaan"
+      ],
       "event": "Geobiz · IA-TOGI Fair",
       "year": "2025",
-      "result": "Juara 2",
+      "result": "Juara 2 Nasional",
       "image": "assets/proyek/geobiz.webp",
       "summary": "Program atap hijau di tempat ibadah yang dikelola komunitas untuk menurunkan suhu di Kecamatan Simokerto.",
       "description": "Business Case Competition Geobiz, IA-TOGI Fair 2025. SEJUK (Sentra Ibadah Hijau untuk Udara Kota) dijalankan lewat lima tahap: Survei, Edukasi, Jejaring, Upayakan, dan Kurasi. Analisisnya memakai citra Landsat 8 untuk memetakan suhu permukaan (LST) dan kerapatan vegetasi (NDVI).",
       "highlights": [
-        "Juara 2 Geobiz Business Challenge, IA-TOGI Fair 2025",
+        "Juara 2 tingkat nasional, Geobiz Business Challenge, IA-TOGI Fair 2025",
         "Peta LST dan NDVI Kota Surabaya dan Kecamatan Simokerto",
         "Pendekatan nature-based solutions dan community-based planning"
       ],
@@ -107,15 +126,18 @@
     },
     {
       "title": "LESTARI: Adaptasi Banjir Berbasis Komunitas di Gedebage, Bandung",
-      "category": "lomba",
+      "category": [
+        "lomba",
+        "penghargaan"
+      ],
       "event": "KTI Festagama",
       "year": "2025",
-      "result": "Top 6 seleksi tahap 1",
+      "result": "Finalis Nasional",
       "image": "assets/proyek/festagama.webp",
       "summary": "Karya tulis tentang strategi adaptasi perubahan iklim yang melibatkan warga di kawasan rawan banjir Gedebage.",
-      "description": "Karya tulis ilmiah untuk KTI Festagama 13.0. LESTARI (Lebarkan Ekosistem Serapan, Tata Alam, dan Renovasi Integratif) disusun dari wawancara warga, studi lapangan, dan kajian pustaka, lalu diterapkan lewat kerangka GROW.",
+      "description": "Karya tulis ilmiah finalis KTI Festagama 13.0, Laga Kala Festagama, HMT-PWK Universitas Gadjah Mada. LESTARI (Lebarkan Ekosistem Serapan, Tata Alam, dan Renovasi Integratif) disusun dari wawancara warga, studi lapangan, dan kajian pustaka, lalu diterapkan lewat kerangka GROW.",
       "highlights": [
-        "Top 6 seleksi tahap 1 Festagama 13.0",
+        "Finalis tingkat nasional, enam besar seleksi tahap 1",
         "Wawancara warga dan observasi lapangan di Gedebage",
         "Dilengkapi linimasa, indikator keberhasilan, dan mitigasi risiko"
       ],
@@ -164,6 +186,73 @@
           "size": "2,8 MB"
         }
       ]
+    }
+  ],
+  "organizations": [
+    {
+      "role": "Kepala Dinas Pergerakan Mahasiswa",
+      "org": "Keresidenan Cirebon, KM ITB",
+      "year": "2026"
+    },
+    {
+      "role": "Kepala Departemen Media Communication",
+      "org": "Aksantara ITB",
+      "year": "2026"
+    },
+    {
+      "role": "Ketua Divisi Liaison Officer Wisokto 2026",
+      "org": "Syukuran Wisuda Oktober 2026, HMP PL ITB Komisariat",
+      "year": "2026"
+    },
+    {
+      "role": "Non-Program KKN ITB 2026 Tema “Air Bersih”",
+      "org": "KKN ITB 2026",
+      "year": "2026"
+    },
+    {
+      "role": "Anggota Materi dan Metode MPAK 2025",
+      "org": "MPAK 2025, HMP PL ITB Komisariat",
+      "year": "2026"
+    },
+    {
+      "role": "Staf Humas Gemakota ITB 2026",
+      "org": "Gemakota ITB 2026, HMP PL ITB Komisariat",
+      "year": "2026"
+    },
+    {
+      "role": "Staf Kajian BP “Lestari”",
+      "org": "HMP PL ITB Komisariat",
+      "year": "2026"
+    },
+    {
+      "role": "Staf Acara Wispril 2026",
+      "org": "Syukuran Wisuda April 2026, HMP PL ITB Komisariat",
+      "year": "2026"
+    },
+    {
+      "role": "Staf Kampanye Pemira SINERGI 2025",
+      "org": "Pemira SINERGI 2025, HMP PL ITB Komisariat",
+      "year": "2025"
+    },
+    {
+      "role": "Staf Operasional Logistik Gemakota ITB 2025",
+      "org": "Gemakota ITB 2025, HMP PL ITB Komisariat",
+      "year": "2025"
+    },
+    {
+      "role": "Staf Lapangan Wisokto 2025",
+      "org": "Syukuran Wisuda Oktober 2025, HMP PL ITB Komisariat",
+      "year": "2025"
+    },
+    {
+      "role": "Anggota Mapping and Monitoring",
+      "org": "Aksantara ITB",
+      "year": "2025"
+    },
+    {
+      "role": "Ketua Angkatan SAPPK 2024",
+      "org": "SAPPK 2024",
+      "year": "2024"
     }
   ]
 }
