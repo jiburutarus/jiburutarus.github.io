@@ -77,7 +77,7 @@ Tambahkan objek ke `projects` di `projects.json`:
 - `documents[].preview` (opsional, pengganti `file`) berisi gambar pratinjau untuk
   dokumen terbatas, dengan `pages` dan `unit` sebagai jumlah aslinya. Pengunjung
   diarahkan ke email untuk versi lengkap. Blur harus menyatu di gambar.
-- `status` (opsional) tampil sebagai label di sampul, misalnya "Proyek ditunda".
+- `status` (opsional) tampil sebagai label di sampul, misalnya "Selesai (dialihkan)".
 - `gallery[]` (opsional) berisi `title`, `group`, `file`, `thumb` dan tampil sebagai
   galeri di jendela detail. `note` menjadi catatan kecil di bawahnya.
 - Gambar sampul: rasio 16:9, 800×450, WebP.
