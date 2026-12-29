@@ -180,7 +180,7 @@
     orgsEl.innerHTML = `<h3>Organisasi dan kepanitiaan</h3>` + years.map((y) => `
       <div class="org-year">
         <h4>${esc(y)}</h4>
-        <ul>${orgs.filter((o) => o.year === y).map((o) => `<li><strong>${esc(o.role)}</strong><span>${esc(o.org)}</span></li>`).join('')}</ul>
+        <ul>${orgs.filter((o) => o.year === y).map((o) => `<li><strong>${esc(o.role)}</strong><span>${esc(o.org)}</span>${o.period ? `<span class="org-period">${esc(o.period)}</span>` : ''}${(o.details || []).length ? `<ul class="org-details">${o.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>
       </div>`).join('');
     orgsEl.hidden = false;
   }
@@ -232,7 +232,7 @@
     const gallery = (p.gallery || []).filter((g) => safeUrl(g.file));
     dialog.classList.toggle('has-gallery', gallery.length > 0);
     dialogBody.innerHTML = `
-      <span class="card-cat" style="color:${card.style.getPropertyValue('--accent')}">${esc(p.event || catLabel)} · ${esc(p.year)}</span>
+      <span class="card-cat" style="color:${card.style.getPropertyValue('--accent')}">${esc(p.event || catLabel)} · ${esc(p.period || p.year)}</span>
       <h3 id="dialog-title">${esc(p.title)}</h3>
       <p>${esc(p.description || p.summary)}</p>
       ${(p.highlights || []).length ? `<ul class="highlights">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}

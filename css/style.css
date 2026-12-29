@@ -233,6 +233,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
 .about-lead { font: 400 clamp(1.15rem, 2.2vw, 1.45rem)/1.5 var(--font-body); margin: 0; }
 .about-facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .about-facts li { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+.about-facts a { text-decoration: underline; text-underline-offset: 3px; }
 .about-facts span { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
 @media (max-width: 720px) { .about { grid-template-columns: 1fr; } }
 
@@ -288,10 +289,13 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
 .orgs h3 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); letter-spacing: -0.01em; margin-bottom: 20px; }
 .org-year { display: grid; grid-template-columns: 120px 1fr; border-top: 1px solid var(--line); padding: 20px 0; }
 .org-year h4 { margin: 0; font: 700 1.15rem/1.4 var(--font-body); color: var(--ink-2); }
-.org-year ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px 32px; }
-.org-year li { display: grid; gap: 2px; align-content: start; }
+.org-year > ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px 32px; }
+.org-year > ul > li { display: grid; gap: 2px; align-content: start; }
 .org-year strong { line-height: 1.4; }
 .org-year li span { color: var(--ink-2); font-size: 0.92rem; }
+.org-year .org-period { color: var(--ink-3); font-size: 0.85rem; }
+.org-details { list-style: disc; margin: 6px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 0.9rem; line-height: 1.5; }
+.org-details li + li { margin-top: 3px; }
 @media (max-width: 640px) { .org-year { grid-template-columns: 1fr; gap: 12px; } }
 .cards-empty { grid-column: 1 / -1; margin: 0; padding: 40px 24px; text-align: center; color: var(--ink-2); border: 1.5px dashed var(--line); border-radius: var(--radius); }
 .card p { color: var(--ink-2); margin: 0 0 18px; font-size: 0.95rem; }

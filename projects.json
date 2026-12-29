@@ -19,14 +19,29 @@
   ],
   "projects": [
     {
+      "title": "Magang Mandiri di Bapperida Kabupaten Garut",
+      "category": "profesional",
+      "event": "Bapperida Kabupaten Garut",
+      "year": "2026–2027",
+      "period": "Desember 2026 – Januari 2027",
+      "summary": "Mendukung pekerjaan infrastruktur wilayah melalui sinkronisasi RPJMD, RPJPD, dan rencana tata ruang.",
+      "description": "Magang mandiri di Bidang Infrastruktur dan Pengembangan Wilayah, Bapperida Kabupaten Garut. Mendukung pekerjaan infrastruktur wilayah dengan menyinkronkan RPJMD, RPJPD, dan rencana tata ruang.",
+      "tags": [
+        "Infrastruktur wilayah",
+        "RPJMD dan RPJPD",
+        "Rencana tata ruang"
+      ]
+    },
+    {
       "title": "Asisten Praktikum Sistem Informasi Geografis Perencanaan (SIGP)",
       "category": "profesional",
       "event": "PWK ITB",
       "year": "2026",
       "image": "assets/proyek/asprak-sigp.webp",
-      "summary": "Mendampingi praktikan dalam kuliah lapangan dan tugas besar mata kuliah SIGP.",
-      "description": "Asisten praktikum di Program Studi Perencanaan Wilayah dan Kota, Institut Teknologi Bandung. Dipilih lewat seleksi berkas, wawancara, dan microteaching dengan materi pemodelan zona pengendalian cahaya di sekitar Observatorium Nasional Timau.",
+      "summary": "Memandu sesi praktikum ArcGIS Pro dan mendampingi praktikan dalam kuliah lapangan serta tugas besar mata kuliah SIGP (PL2108).",
+      "description": "Asisten praktikum mata kuliah Sistem Informasi Geografis Perencanaan (PL2108) di Program Studi Perencanaan Wilayah dan Kota, Institut Teknologi Bandung. Dipilih lewat seleksi berkas, wawancara, dan microteaching dengan materi pemodelan zona pengendalian cahaya di sekitar Observatorium Nasional Timau.",
       "highlights": [
+        "Sesi praktikum ArcGIS Pro: analisis spasial dan pemetaan",
         "Kuliah lapangan di Kebun Raya Bogor: pemetaan toponimi, fasilitas, dan guna lahan",
         "Tugas besar SIGP: asistensi poster, peta output, dan logbook",
         "Poster semasa menjadi praktikan: evaluasi kelayakan pemekaran Garut Utara dan Garut Selatan"
@@ -99,7 +114,8 @@
           "file": "assets/dokumentasi/kelompok-kebun-raya.webp",
           "thumb": "assets/dokumentasi/kecil/kelompok-kebun-raya.webp"
         }
-      ]
+      ],
+      "period": "Agustus 2026 – sekarang"
     },
     {
       "title": "Anggota Tim Kajian Potensi Investasi Wilayah Kota Bandung 2026",
@@ -113,7 +129,7 @@
       "highlights": [
         "Peta pola ruang tingkat SWK dan kecamatan: dikerjakan sendiri",
         "Kajian awal wilayah, berupa telaah kebijakan tata ruang dan dokumen investasi daerah: dikerjakan sendiri",
-        "Laporan antara dan paparan laporan pendahuluan: disusun bersama tim"
+        "Laporan pendahuluan dan laporan antara: disusun bersama tim"
       ],
       "tags": [
         "Pemetaan",
@@ -236,19 +252,23 @@
             "assets/pratinjau/paparan-pendahuluan-4.webp"
           ]
         }
-      ]
+      ],
+      "period": "September – Oktober 2026"
     },
     {
       "title": "Awardee Geosoftware Scholarship Spatial Training",
       "category": "penghargaan",
-      "event": "Geosoftware x Dompet Dhuafa Jabar",
+      "event": "Geosoftware x Dompet Dhuafa Jawa Barat",
       "year": "2026",
       "result": "Awardee",
-      "summary": "Penerima beasiswa pelatihan spasial dari Geosoftware x Dompet Dhuafa Jabar.",
+      "summary": "Penerima beasiswa program intensif sains data spasial selama enam bulan.",
       "tags": [
         "Beasiswa",
-        "Pelatihan spasial"
-      ]
+        "Pelatihan spasial",
+        "Sains data spasial"
+      ],
+      "period": "2026 – sekarang",
+      "description": "Penerima beasiswa Geosoftware x Dompet Dhuafa Jawa Barat, berupa program intensif sains data spasial selama enam bulan."
     },
     {
       "title": "BandengBakau: Bandeng Tanpa Duri dari Tambak Mangrove Indramayu",
@@ -318,10 +338,11 @@
       "year": "2025",
       "result": "Juara 2 Nasional",
       "image": "assets/proyek/geobiz.webp",
-      "summary": "Program atap hijau di tempat ibadah yang dikelola komunitas untuk menurunkan suhu di Kecamatan Simokerto.",
-      "description": "Business Case Competition Geobiz, IA-TOGI Fair 2025. SEJUK (Sentra Ibadah Hijau untuk Udara Kota) dijalankan lewat lima tahap: Survei, Edukasi, Jejaring, Upayakan, dan Kurasi. Analisisnya memakai citra Landsat 8 untuk memetakan suhu permukaan (LST) dan kerapatan vegetasi (NDVI).",
+      "summary": "Atap hijau ekstensif di tempat ibadah untuk menghadapi urban heat island di Kecamatan Simokerto, Surabaya.",
+      "description": "Juara 2 National Business Case Competition Geobiz, IA-TOGI Fair 2025. Tim Tumuru 91 dari ITB (3 anggota) mengusulkan SEJUK (Sentra Ibadah Hijau untuk Udara Kota): atap hijau ekstensif di tempat ibadah untuk menghadapi urban heat island di Simokerto. Analisisnya memakai citra Landsat 8 untuk memetakan suhu permukaan (LST) dan kerapatan vegetasi (NDVI).",
       "highlights": [
-        "Juara 2 tingkat nasional, Geobiz Business Challenge, IA-TOGI Fair 2025",
+        "Lima tahap pelaksanaan dengan kemitraan pentahelix: Survei, Edukasi, Jejaring, Upayakan, dan Kurasi",
+        "Percontohan di 8 tempat ibadah dengan biaya Rp8,8 juta per 10 m²",
         "Peta LST dan NDVI Kota Surabaya dan Kecamatan Simokerto",
         "Pendekatan nature-based solutions dan community-based planning"
       ],
@@ -342,7 +363,8 @@
           "file": "dokumen/lomba/geobiz-2025-sertifikat-juara-2.pdf",
           "size": "0,4 MB"
         }
-      ]
+      ],
+      "period": "Agustus 2025"
     },
     {
       "title": "LESTARI: Adaptasi Banjir Berbasis Komunitas di Gedebage, Bandung",
@@ -411,13 +433,33 @@
   "organizations": [
     {
       "role": "Kepala Dinas Pergerakan Mahasiswa",
-      "org": "Keresidenan Cirebon, KM ITB",
-      "year": "2026"
+      "org": "Keresidenan ITB Cirebon, Kabinet KM ITB",
+      "year": "2026",
+      "period": "Juni 2026 – Februari 2027",
+      "details": [
+        "Membawahi Divisi Sosial Politik dan Divisi Sosial Masyarakat, dengan fokus pada kondisi politik lokal dan isu kemasyarakatan",
+        "Mengoordinasikan kedua divisi; Divisi Sosial Politik menyelenggarakan kajian dan gerakan kemasyarakatan"
+      ]
     },
     {
-      "role": "Kepala Departemen Media Communication",
+      "role": "Kepala Departemen Media dan Komunikasi",
       "org": "Aksantara ITB",
-      "year": "2026"
+      "year": "2026",
+      "period": "Januari – Desember 2026",
+      "details": [
+        "Memimpin identitas merek dan reputasi publik lewat publikasi media sosial",
+        "Mengelola media sosial resmi, dokumentasi visual, dan desain (proposal, merchandise, poster)"
+      ]
+    },
+    {
+      "role": "Kepala Departemen Kompetisi",
+      "org": "K-Olympus & Cirebon Last Party",
+      "year": "2026",
+      "period": "Januari – Maret 2026",
+      "details": [
+        "Menyusun linimasa, peraturan, dan technical meeting",
+        "Mengarahkan divisi Ball, Non-Ball, dan E-Sports"
+      ]
     },
     {
       "role": "Ketua Divisi Liaison Officer Wisokto 2026",
@@ -437,12 +479,33 @@
     {
       "role": "Staf Humas Gemakota ITB 2026",
       "org": "Gemakota ITB 2026, HMP PL ITB Komisariat",
-      "year": "2026"
+      "year": "2026",
+      "period": "Juli 2026 – sekarang",
+      "details": [
+        "Mengundang sekolah ke kompetisi nasional tingkat SMA, secara daring dan langsung",
+        "Menghubungi media partner untuk publikasi"
+      ]
     },
     {
       "role": "Staf Kajian BP “Lestari”",
-      "org": "HMP PL ITB Komisariat",
-      "year": "2026"
+      "org": "HMP “Pangripta Loka” ITB Komisariat",
+      "year": "2026",
+      "period": "Juni 2026 – sekarang",
+      "details": [
+        "Meneliti dan menganalisis isu perencanaan wilayah dan kota terkini",
+        "Memfasilitasi forum diskusi akademik tentang tantangan wilayah"
+      ]
+    },
+    {
+      "role": "Staf Pengembang Kurikulum",
+      "org": "HMP “Pangripta Loka” ITB Komisariat",
+      "year": "2026",
+      "period": "Juni 2026 – sekarang",
+      "details": [
+        "Merancang materi kaderisasi pasif yang selaras dengan profil HMP serta perencanaan wilayah dan kota",
+        "Menyediakan metode kaderisasi yang disesuaikan dengan kondisi kader",
+        "Mengevaluasi setiap kader agar mencapai profil yang ditargetkan"
+      ]
     },
     {
       "role": "Staf Acara Wispril 2026",
@@ -450,14 +513,31 @@
       "year": "2026"
     },
     {
+      "role": "Steering Committee",
+      "org": "MERAKIT",
+      "year": "2025",
+      "period": "April 2025 – Februari 2026",
+      "details": [
+        "Mengawasi tiga subprogram: TEJA, Reinovasi, dan malam keakraban SAPPK 2024"
+      ]
+    },
+    {
       "role": "Staf Kampanye Pemira SINERGI 2025",
-      "org": "Pemira SINERGI 2025, HMP PL ITB Komisariat",
-      "year": "2025"
+      "org": "Pemilu Raya (Pemira) SINERGI 2025, HMP PL ITB Komisariat",
+      "year": "2025",
+      "period": "November 2025 – Maret 2026",
+      "details": [
+        "Menyelenggarakan forum pengenalan kandidat serta menyusun pedoman kampanye dan kode etik"
+      ]
     },
     {
       "role": "Staf Operasional Logistik Gemakota ITB 2025",
       "org": "Gemakota ITB 2025, HMP PL ITB Komisariat",
-      "year": "2025"
+      "year": "2025",
+      "period": "Oktober – November 2025",
+      "details": [
+        "Mengelola perlengkapan, peralatan, logistik, dan penataan tempat acara"
+      ]
     },
     {
       "role": "Staf Lapangan Wisokto 2025",
@@ -465,14 +545,22 @@
       "year": "2025"
     },
     {
-      "role": "Anggota Mapping and Monitoring",
+      "role": "Staf Riset UAV, Mapping and Monitoring",
       "org": "Aksantara ITB",
-      "year": "2025"
+      "year": "2025",
+      "period": "Februari 2025 – Januari 2026"
+    },
+    {
+      "role": "Staf HR dan Pengembangan",
+      "org": "FORMAT ITB",
+      "year": "2025",
+      "period": "Februari – Oktober 2025"
     },
     {
       "role": "Ketua Angkatan SAPPK 2024",
       "org": "SAPPK 2024",
-      "year": "2024"
+      "year": "2024",
+      "period": "November 2024 – Oktober 2025"
     }
   ]
 }

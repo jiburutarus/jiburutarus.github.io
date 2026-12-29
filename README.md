@@ -68,6 +68,8 @@ Tambahkan objek ke `projects` di `projects.json`:
   Boleh lebih dari satu: `["lomba", "penghargaan"]`.
   Kategori yang kosong tetap tampil dengan keterangan "Segera menyusul".
 - `event`, `result`, `image`, `team`, `documents`, dan `link` boleh dihilangkan.
+- `period` (opsional, proyek dan organisasi) berisi rentang bulan, misalnya
+  "Juni 2026 – sekarang". `details[]` (opsional, organisasi) berisi poin tugas.
 - Organisasi ditambahkan ke `organizations`:
   `{ "role": "Jabatan", "org": "Institusi", "year": "2026" }`. Urutan tampil
   mengikuti urutan di file, dikelompokkan per tahun.
